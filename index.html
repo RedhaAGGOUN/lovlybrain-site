@@ -579,18 +579,20 @@ html[lang=ar] .wd{padding-top:.3em;margin-top:-.3em;padding-bottom:.35em;margin-
   var els=[].slice.call(document.querySelectorAll('[data-t]')),FR={};
   els.forEach(function(el){FR[el.getAttribute('data-t')]=el.innerHTML});
   var ME={fr:'vous',en:'you',ar:'أنت'},lb=[].slice.call(document.querySelectorAll('.lang button'));
-  function setLang(l){
+  function setLang(l,keep){
     if(!ME[l])l='fr';var d=TR[l]||{};
     els.forEach(function(el){var k=el.getAttribute('data-t');el.innerHTML=(d[k]!=null?d[k]:FR[k]);if(el.classList.contains('row'))el.innerHTML+=el.innerHTML});
     document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
     lb.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l)});
     window.LBme=ME[l];var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
-    try{localStorage.setItem('lyb-lang',l)}catch(e){}
+    if(keep){try{localStorage.setItem('lyb-lang-choice',l)}catch(e){}}
     if(window.LBdraw)window.LBdraw();
     if(window.LBafter)window.LBafter();
   }
-  lb.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
-  var saved='fr';try{saved=localStorage.getItem('lyb-lang')||'fr'}catch(e){}
+  lb.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'),true)})});
+  // English by default (the printed QR code opens this page); a visitor's own choice, or a #fr / #ar / #en link, wins
+  var saved='en';try{saved=localStorage.getItem('lyb-lang-choice')||'en'}catch(e){}
+  var hl=(location.hash||'').slice(1);if(ME[hl])saved=hl;
 
   // tabs
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
