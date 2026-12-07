@@ -52,17 +52,14 @@ nav{display:flex;gap:24px;margin-inline-start:auto;font-size:14.5px;color:var(--
 </style>
 <header>
 <div class="wrap hd">
-<a aria-label="lovLYBrain, accueil" class="logo" href="#top">lov<span class="l">L</span><span class="y">Y</span><span class="b">B</span>rain</a>
+<a aria-label="lovLYBrain, accueil" class="logo" href="#intro">lov<span class="l">L</span><span class="y">Y</span><span class="b">B</span>rain</a>
 <button aria-controls="nav" aria-expanded="false" data-t="0" id="menu">Menu</button>
 <nav id="nav">
-<a data-t="1" href="#constat">Le constat</a>
-<a data-t="2" href="#concept">Library Brain</a>
-<a data-t="3" href="#etapes">Comment ça marche</a>
-<a data-t="4" href="#wd">White Dinar</a>
-<a data-t="5" href="#pour-qui">Pour qui</a>
-
-<a data-t="7" href="#partenaires">Partenaires</a>
-<a data-t="310" href="#histoire">L'histoire</a>
+<a data-route="intro" data-t="400" href="#intro">Intro</a>
+<a data-route="where" href="#where">Where</a>
+<a data-route="minds" href="#minds">Beautiful minds</a>
+<a data-route="meet" href="#meet">Meet up</a>
+<a data-route="story" data-t="404" href="#story">L'histoire</a>
 </nav>
 <div class="lang" role="group" aria-label="Langue / Language / اللغة"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ar" aria-pressed="false" lang="ar">ع</button></div><a class="btn pri" data-t="8" href="https://lovlybrain.vercel.app" rel="noopener" target="_blank">Essayer le prototype</a>
 </div>
@@ -88,13 +85,202 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
 .stats span{color:var(--muted);font-size:14.5px;display:block;margin-top:8px}
 @media(max-width:900px){.hg{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-inline-end:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.stats div:nth-child(3){padding-inline-start:0}}
 </style>
-<section class="hero" id="top">
+<style>
+.tick{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:0;background:var(--panel)}
+.row{display:flex;width:max-content;animation:slide 48s linear infinite;font:600 15px/1 var(--disp);letter-spacing:.02em}
+.row.r2{animation-duration:60s;animation-direction:reverse;border-top:1px solid var(--line);font:400 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.row span{padding:17px 26px;white-space:nowrap}.row span::after{content:"✦";margin-inline-start:52px;color:var(--blue);font-size:.8em}
+.r2 span::after{color:var(--coral)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<style>
+.film{margin-top:44px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 90px rgba(47,125,246,.22);aspect-ratio:16/9}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+blockquote{margin:0;font:600 clamp(24px,3vw,36px)/1.22 var(--disp);letter-spacing:-.015em;border-inline-start:3px solid var(--coral);padding-inline-start:26px}
+.plist{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}.plist li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted);display:flex;gap:14px}.plist li b{font:500 13px/1.9 var(--mono);color:var(--coral)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.card h3{font-size:23px;font-weight:600;margin-bottom:10px}.card p{color:var(--muted);font-size:16px}
+.card .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:28px}
+.q{border-top:3px solid var(--c)}
+@media(max-width:900px){.two{grid-template-columns:1fr;gap:36px}.g3{grid-template-columns:1fr}}
+</style>
+<style>
+.cg{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center;margin-top:8px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.feat div{padding:22px 0;padding-inline-end:22px;border-bottom:1px solid var(--line)}.feat div:nth-child(odd){border-inline-end:1px solid var(--line)}.feat div:nth-child(even){padding-inline-start:22px}
+.feat b{font:600 18px var(--disp);display:block;margin-bottom:4px}.feat span{color:var(--muted);font-size:15.5px}
+.phone{background:#000;border:1px solid rgba(255,255,255,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px #111,0 0 70px rgba(47,125,246,.25);transform:rotate(3deg)}
+.scr{background:#0a0a0a;border-radius:26px;padding:20px 16px 18px}
+.scr .logo{font-size:19px}.scr h4{font:600 17px var(--disp);margin:18px 0 2px}.scr small{color:var(--muted);font-size:12.5px}
+.pp{display:flex;align-items:center;gap:11px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px;margin-top:10px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--disp);background:var(--c);color:#000;flex:none}
+.pp b{font-size:14px;display:block;line-height:1.2}.pp span{font-size:12px;color:var(--muted);display:block}.pp .av{display:grid;font-size:13px;color:#000}.pp i{font-style:normal;font-size:11px;color:var(--green)}
+.pp em{margin-inline-start:auto;font:500 12px var(--mono);font-style:normal;border:1.5px solid var(--green);color:var(--green);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none}
+.scr .go{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:12px;padding:13px;font:600 14px var(--body);margin-top:14px}
+.scr p{font:400 10.5px var(--mono);color:var(--muted);text-align:center;margin-top:10px}
+@media(max-width:900px){.cg{grid-template-columns:1fr}.phone{max-width:340px;margin-inline:auto}.feat{grid-template-columns:1fr}.feat div{border-inline-end:0!important;padding-inline-start:0!important}}
+</style>
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--blue),var(--green),var(--coral),var(--gold),var(--cyan));opacity:.6}
+.st{padding-inline-end:22px;position:relative}
+.st::before{counter-increment:s;content:counter(s);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--c);color:var(--c);font:800 22px var(--disp);margin-bottom:22px;box-shadow:0 0 24px -6px var(--c)}
+.st h3{font-size:22px;font-weight:600;margin-bottom:8px}.st p{color:var(--muted);font-size:15.5px}
+.note{margin-top:48px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;color:var(--muted)}.note b{color:var(--ink)}
+.pill{font:500 12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:26px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto;background:var(--line)}.st{display:grid;grid-template-columns:54px 1fr;column-gap:18px;padding:0}.st::before{grid-row:span 2;margin:0}.st h3{align-self:end}}
+</style>
+<style>
+figure{margin:0}
+.gal{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin-top:48px;align-items:start}
+.shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000;position:relative}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.big{aspect-ratio:16/10}
+.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.phs .shot{aspect-ratio:1170/2532;border-radius:14px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.gal{grid-template-columns:1fr}}
+</style>
+<style>
+#wd{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 60%)}
+#wd .num{color:var(--gold)}
+.wdg{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.coin{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font:800 26px var(--disp);color:var(--gold);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px rgba(255,255,255,.5),0 0 40px rgba(255,255,255,.3);margin-bottom:26px}
+.tri{display:grid;gap:0;margin-top:34px}.tri div{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}.tri b{font:800 19px var(--disp);color:var(--gold);letter-spacing:.02em;text-transform:uppercase}.tri span{color:var(--muted)}
+.emt{background:var(--panel);border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:34px}
+.emt .f{font:800 clamp(52px,7vw,88px)/1 var(--disp);letter-spacing:-.03em}.emt .f sup{font-size:.45em;color:var(--gold)}
+.emt .k{font:400 13px var(--mono);color:var(--muted);letter-spacing:.08em;margin:10px 0 24px;display:block}
+.emt ul{list-style:none;margin:0;padding:0}.emt li{padding:13px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15.5px}.emt li b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.wdg{grid-template-columns:1fr}.tri div{grid-template-columns:1fr;gap:2px}}
+</style>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 22px}
+.tabs button{font:600 15px var(--body);padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pane[hidden]{display:none}
+.pane .card{min-height:190px;display:flex;flex-direction:column}.pane .card h3{font-size:21px;margin-top:auto}.pane .card .k{margin-bottom:20px;color:var(--cyan)}
+.ex{margin-top:26px;color:var(--muted);font-size:15.5px;max-width:80ch;border-inline-start:2px solid var(--blue);padding-inline-start:18px}
+@media(max-width:900px){.pane{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pane{grid-template-columns:1fr}}
+</style>
+<style>
+.dg{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-top:48px}
+.map{position:relative;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:14px}
+.map div{padding:18px;color:var(--muted);border:0 solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:4px}.map div b{font:600 16px var(--disp);color:var(--ink)}
+.map div:nth-child(1){border-inline-end-width:1px;border-bottom-width:1px}.map div:nth-child(2){border-bottom-width:1px}.map div:nth-child(3){border-inline-end-width:1px}
+.map .us{background:radial-gradient(circle at 50% 50%,rgba(47,125,246,.3),rgba(47,125,246,.06));}.map .us b{font-size:22px}
+.ax{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;margin-top:10px}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.vals div{padding:20px 0;padding-inline-end:20px;border-bottom:1px solid var(--line)}.vals div:nth-child(odd){border-inline-end:1px solid var(--line)}.vals div:nth-child(even){padding-inline-start:22px}
+.vals b{font:600 18px var(--disp);display:block}.vals span{color:var(--muted);font-size:15px}
+@media(max-width:900px){.dg{grid-template-columns:1fr}.vals{grid-template-columns:1fr}.vals div{border-inline-end:0!important;padding-inline-start:0!important}}
+</style>
+<style>
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.ph{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}
+.ph.now{border-color:rgba(47,208,88,.5)}.ph .when{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ph.now .when::after{content:"en cours";margin-inline-start:10px;color:var(--green)}
+.ph h3{font-size:26px;font-weight:800;margin:14px 0 22px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.kp b{display:block;font:800 26px/1.1 var(--disp);font-variant-numeric:tabular-nums}.kp span{font-size:13px;color:var(--muted)}
+.ph ul{margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15.5px}.ph li{padding:7px 0;padding-inline-start:20px;position:relative}.ph li::before{content:"";position:absolute;inset-inline-start:0;top:17px;width:8px;height:1.5px;background:var(--cyan)}
+@media(max-width:900px){.rm{grid-template-columns:1fr}}
+</style>
+<style>
+.team{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:48px}
+.tm{display:flex;gap:18px;align-items:center}
+.tm .a{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--disp);background:linear-gradient(135deg,var(--coral),var(--blue));flex:none}
+.open .a{background:none;border:1.5px dashed rgba(255,255,255,.4);color:var(--muted)}
+.tm h3{font-size:21px;font-weight:600}.tm p{color:var(--muted);font-size:15px}.open a{color:var(--cyan);font-size:14.5px;font-weight:600}
+@media(max-width:900px){.team{grid-template-columns:1fr}}
+</style>
+<style>
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.pt{border:1px solid var(--line);border-radius:18px;padding:24px;min-height:170px;display:flex;flex-direction:column;background:var(--panel)}
+.pt .k{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}.pt h3{font-size:20px;font-weight:600;margin:auto 0 6px}.pt p{color:var(--muted);font-size:15px}
+.tba{border-style:dashed;background:none;align-items:center;justify-content:center;text-align:center;color:var(--muted);font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:900px){.pg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pg{grid-template-columns:1fr}}
+</style>
+<style>
+.sg{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.who{display:flex;gap:16px;align-items:center;margin-top:36px}
+.who .a{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--disp);background:linear-gradient(135deg,var(--coral),var(--blue));flex:none;direction:ltr}
+.lnk{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.origin{margin-top:18px;max-width:62ch;font-size:17px;border-inline-start:2px solid #fff;padding-inline-start:16px}.bio{margin-top:22px;color:var(--muted);font-size:17px;max-width:46ch}.who b{display:block;font:600 19px var(--disp)}.who span{color:var(--muted);font-size:15px}
+.tale{display:grid;gap:0}
+.tale div{padding:26px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:baseline}
+.tale div:last-child{border-bottom:1px solid var(--line)}
+.tale h3{font:500 13px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.tale p{font-size:19px;line-height:1.55}
+@media(max-width:900px){.sg{grid-template-columns:1fr;gap:36px}.tale div{grid-template-columns:1fr;gap:6px}}
+</style>
+<style>
+#contact{background:radial-gradient(70% 120% at 50% 100%,rgba(47,125,246,.22),transparent 70%)}
+.end{text-align:center}.end h2{max-width:16ch;margin-inline:auto;font-size:clamp(40px,6.4vw,78px)}.end .lead{margin-inline:auto}.end .cta{justify-content:center}
+.eq{font:600 clamp(17px,2vw,22px)/1.4 var(--disp);margin-top:54px;color:var(--muted)}.eq .logo{font-size:1.15em;color:var(--ink)}.eq i{font-style:normal;color:var(--coral)}
+footer{border-top:1px solid var(--line);padding:56px 0 36px;font-size:15px;color:var(--muted)}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:36px}
+.fg h4{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 16px}.fg a{display:block;padding:4px 0}.fg a:hover{color:var(--ink)}
+.fg p{max-width:34ch;margin-top:14px}
+.cp{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13.5px}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fg{grid-template-columns:1fr}}
+</style>
+<style>
+/* The whole site is built around the slogan: Where / beautiful minds / meet up. One tab per part. */
+[hidden]{display:none!important}
+section{scroll-margin-top:84px}
+nav a[aria-current=page]{color:var(--ink);box-shadow:0 2px 0 var(--coral)}
+nav a{padding-block:6px;white-space:nowrap}
+.hero h1.slogan .mu{color:var(--coral)}
+.tag.sub{font-size:clamp(22px,2.7vw,32px);max-width:22ch}
+.tag.sub em{font-style:normal;color:var(--blue)}
+.phead{padding:76px 0 34px;border-top:0}
+.phead .num{color:var(--c)}
+.ptitle{font-size:clamp(40px,6.6vw,88px);font-weight:800;max-width:14ch;direction:ltr;unicode-bidi:isolate}
+.ptitle em{font-style:normal;color:var(--c);-webkit-text-stroke:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips a{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:500 14px/1 var(--body);color:var(--muted);transition:color .2s,border-color .2s}
+.chips a:hover{color:var(--ink);border-color:var(--ink)}
+.doors{padding:60px 0}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.door{display:block;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:24px;transition:transform .2s}
+.door:hover{transform:translateY(-4px)}
+.door b{display:block;font:800 27px/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:10px}
+.door span{color:var(--muted);font-size:15.5px;line-height:1.5;display:block}
+html[lang=ar] .slogan,html[lang=ar] .ptitle,html[lang=ar] .door b:not([data-t]),html[lang=ar] nav a:not([data-t]){font-family:"Bricolage Grotesque",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+html[lang=ar] .slogan,html[lang=ar] .ptitle{text-align:right;line-height:1;font-size:clamp(40px,6.6vw,88px)}
+html[lang=ar] .door b:not([data-t]){text-align:right}
+html[lang=ar] .tag.sub{font-family:var(--disp);direction:rtl;unicode-bidi:normal}
+@media(max-width:980px){.dgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.dgrid{grid-template-columns:1fr}}
+/* The logo, the name and the slogan fill the screen: when the site opens, and each time the logo is clicked. */
+.intro{display:none!important}
+.logo{cursor:pointer}
+.splash{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;text-align:center;cursor:pointer;animation:splashIn .3s ease both;direction:ltr}
+.splash.out{animation:splashOut .55s cubic-bezier(.7,0,.2,1) forwards}
+.splash .logo{font-size:clamp(56px,13.5vw,190px);display:inline-block;animation:introLogo 1.2s cubic-bezier(.2,.7,.2,1) both}
+.splash p{font:600 clamp(20px,3.6vw,48px)/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin-top:.7em;animation:rise .8s cubic-bezier(.2,.7,.2,1) .55s both}
+.splash p span{color:var(--coral)}
+.splash .bar{display:flex;width:min(260px,44vw);height:6px;margin:30px auto 0;border-radius:3px;overflow:hidden;transform-origin:center;animation:splashBar .8s cubic-bezier(.2,.7,.2,1) .95s both}
+.splash .bar i{flex:1}
+/* The two white spheres above the Y are two minds: they circle each other, pass in front and behind, and glow when they meet. */
+.logo .y::before,.logo .y::after{background:radial-gradient(circle at 34% 30%,#fff 0 46%,#cdd5e4 100%)}
+.splash .logo .y::before,.splash .logo .y::after{animation:minds 2.4s cubic-bezier(.45,0,.55,1) .5s infinite}
+.splash .logo .y::before{--o:-.1em;--z:.78}
+.splash .logo .y::after{--o:.1em;--z:1.24}
+@keyframes minds{0%,100%{transform:translate(0,0) scale(1);box-shadow:0 0 .32em rgba(255,255,255,.55)}25%{transform:translate(calc(var(--d)*.5),var(--o)) scale(var(--z));box-shadow:0 0 .7em rgba(255,255,255,.95)}50%{transform:translate(var(--d),0) scale(1);box-shadow:0 0 .32em rgba(255,255,255,.55)}75%{transform:translate(calc(var(--d)*.5),calc(var(--o)*-1)) scale(calc(2 - var(--z)));box-shadow:0 0 .7em rgba(255,255,255,.95)}}
+@keyframes splashIn{from{opacity:0}}
+@keyframes splashOut{to{opacity:0;transform:translateY(-6%);visibility:hidden}}
+@keyframes splashBar{from{transform:scaleX(0)}}
+</style>
+<section data-page="intro" class="hero" id="top">
 <div class="wrap">
 <div class="hg">
 <div>
 <p class="eyebrow" data-t="9"><i>●</i> Prototype en ligne · Algérie &amp; France</p>
-<h1 data-t="10">La bibliothèque devient un <em>cerveau</em> collectif.</h1>
-<p class="tag" data-t="11">Where beautiful minds <span>meet up.</span></p>
+<h1 class="slogan" data-t="11">Where beautiful minds <span class="mu">meet up.</span></h1>
+<p class="tag sub" data-t="10">La bibliothèque devient un <em>cerveau</em> collectif.</p>
 <p class="lead" data-t="12">lovLYBrain montre qui est présent autour de vous, ce que chacun sait, et vous fait réserver 20 minutes d'échange en personne, à la table d'à côté.</p>
 <div class="cta">
 <a class="btn pri" data-t="13" href="https://lovlybrain.vercel.app" rel="noopener" target="_blank">Essayer le prototype →</a>
@@ -117,85 +303,31 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
 </div>
 </div>
 </section>
-<style>
-.tick{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:0;background:var(--panel)}
-.row{display:flex;width:max-content;animation:slide 48s linear infinite;font:600 15px/1 var(--disp);letter-spacing:.02em}
-.row.r2{animation-duration:60s;animation-direction:reverse;border-top:1px solid var(--line);font:400 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.row span{padding:17px 26px;white-space:nowrap}.row span::after{content:"✦";margin-inline-start:52px;color:var(--blue);font-size:.8em}
-.r2 span::after{color:var(--coral)}
-@keyframes slide{to{transform:translateX(-50%)}}
-</style>
-<div aria-hidden="true" class="tick">
+<div data-page="intro" aria-hidden="true" class="tick">
 <div class="row" data-t="21" id="t1"><span>Bibliothèques</span><span>Universités</span><span>Cafés</span><span>Coworkings</span><span>Incubateurs</span><span>Centres culturels</span><span>Maisons de jeunes</span><span>Campus</span><span>Hôtels</span><span>Aéroports</span></div>
 <div class="row r2" data-t="22" id="t2"><span>Micro-sessions</span><span>Matching</span><span>Library Brain</span><span>White Dinar</span><span>Réputation</span><span>Top 10</span><span>Badges</span><span>Feedback honnête</span><span>Mentorat de proximité</span></div>
 </div>
-<style>
-.film{margin-top:44px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 90px rgba(47,125,246,.22);aspect-ratio:16/9}
-.film video{display:block;width:100%;height:100%;object-fit:cover}
-</style>
-<section id="film">
+<section class="doors" data-page="intro" id="explore">
 <div class="wrap">
-<p class="num" data-t="330">Le film <b>/ 27 secondes</b></p>
-<h2 data-t="331">Une rencontre en bibliothèque, en moins de trente secondes.</h2>
-<p class="lead" data-t="332">Un court film d'animation, commenté en anglais : deux lecteurs dans la même bibliothèque, un même sujet, vingt minutes à la même table, et des White Dinars pour chacun. Activez le son pour l'entendre.</p>
-<div class="film"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="media/film-poster.jpg" preload="metadata" src="media/lovlybrain-film.mp4"></video></div>
-<p class="num" data-t="333" style="margin-top:72px">Le film <b>/ la visiteuse</b></p>
-<h2 data-t="334">Une visiteuse a trouvé un guide. Un étudiant a trouvé un avenir.</h2>
-<p class="lead" data-t="335">Emma visite Alger. Dans lovLYBrain, elle voit qu'un étudiant en histoire de la ville est présent à la Bibliothèque nationale, réserve vingt minutes avec lui, et ils se rencontrent. Un an plus tard, elle l'aide à obtenir un stage dans son pays. Commenté en anglais, avec musique.</p>
-<div class="film"><video controls="" playsinline="" poster="media/visitor-film-poster.jpg" preload="metadata" src="media/lovlybrain-visitor-film.mp4"></video></div>
-</div>
-</section>
-<style>
-.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-blockquote{margin:0;font:600 clamp(24px,3vw,36px)/1.22 var(--disp);letter-spacing:-.015em;border-inline-start:3px solid var(--coral);padding-inline-start:26px}
-.plist{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}.plist li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted);display:flex;gap:14px}.plist li b{font:500 13px/1.9 var(--mono);color:var(--coral)}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
-.card h3{font-size:23px;font-weight:600;margin-bottom:10px}.card p{color:var(--muted);font-size:16px}
-.card .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:28px}
-.q{border-top:3px solid var(--c)}
-@media(max-width:900px){.two{grid-template-columns:1fr;gap:36px}.g3{grid-template-columns:1fr}}
-</style>
-<section id="constat">
-<div class="wrap">
-<p class="num" data-t="23">01 <b>/ Le constat</b></p>
-<div class="two">
-<div>
-<h2 data-t="24">Des milliers d'esprits brillants, assis côte à côte, qui ne se parlent pas.</h2>
-<ul class="plist">
-<li data-t="25"><b>—</b>Déconnexion sociale et intellectuelle</li>
-<li data-t="26"><b>—</b>Isolement numérique et consommation passive de contenu</li>
-<li data-t="27"><b>—</b>Peu d'occasions de valoriser ses compétences en étudiant</li>
-<li data-t="28"><b>—</b>Des bibliothèques sous-exploitées, qui peinent à attirer</li>
-</ul>
-</div>
-<blockquote data-t="29">« Curieuse époque où l'humanité possède un accès illimité à l'information, mais manque encore d'endroits intelligents pour faire se rencontrer les cerveaux. »</blockquote>
-</div>
-<div class="g3">
-<div class="card q" style="--c:var(--blue)"><span class="k" data-t="30">Sociétés</span><h3 data-t="31">Plus d'intelligence collective</h3><p data-t="32">Comment renforcer l'esprit critique, l'intelligence individuelle et collective, et la prospérité ? Une ambition au service de l'ODD 17 de l'ONU.</p></div>
-<div class="card q" style="--c:var(--green)"><span class="k" data-t="33">Bibliothèques</span><h3 data-t="34">Des lieux qui attirent</h3><p data-t="35">Comment les réinventer pour accueillir un public plus large et en faire des hubs d'échange, de rencontre et d'apprentissage ?</p></div>
-<div class="card q" style="--c:var(--coral)"><span class="k" data-t="36">Étudiants</span><h3 data-t="37">Apprendre et gagner</h3><p data-t="38">Comment enrichir leur expérience d'apprentissage tout en soutenant leur autonomie financière ?</p></div>
+<div class="dgrid">
+<a class="door" href="#where" style="--c:var(--blue)"><b>Where</b><span data-t="440">La bibliothèque devient un cerveau : le lieu, l'application, les partenaires.</span></a>
+<a class="door" href="#minds" style="--c:var(--coral)"><b>Beautiful minds</b><span data-t="441">Ceux qui se côtoient sans se parler, et ce que chacun y gagne.</span></a>
+<a class="door" href="#meet" style="--c:var(--green)"><b>Meet up</b><span data-t="442">Vingt minutes en personne : les étapes, les films, le White Dinar.</span></a>
+<a class="door" href="#story" style="--c:#fff"><b data-t="404">L'histoire</b><span data-t="443">Une curiosité de doctorant devenue un projet.</span></a>
 </div>
 </div>
 </section>
-<style>
-.cg{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center;margin-top:8px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-top:1px solid var(--line)}
-.feat div{padding:22px 0;padding-inline-end:22px;border-bottom:1px solid var(--line)}.feat div:nth-child(odd){border-inline-end:1px solid var(--line)}.feat div:nth-child(even){padding-inline-start:22px}
-.feat b{font:600 18px var(--disp);display:block;margin-bottom:4px}.feat span{color:var(--muted);font-size:15.5px}
-.phone{background:#000;border:1px solid rgba(255,255,255,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px #111,0 0 70px rgba(47,125,246,.25);transform:rotate(3deg)}
-.scr{background:#0a0a0a;border-radius:26px;padding:20px 16px 18px}
-.scr .logo{font-size:19px}.scr h4{font:600 17px var(--disp);margin:18px 0 2px}.scr small{color:var(--muted);font-size:12.5px}
-.pp{display:flex;align-items:center;gap:11px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px;margin-top:10px}
-.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--disp);background:var(--c);color:#000;flex:none}
-.pp b{font-size:14px;display:block;line-height:1.2}.pp span{font-size:12px;color:var(--muted);display:block}.pp .av{display:grid;font-size:13px;color:#000}.pp i{font-style:normal;font-size:11px;color:var(--green)}
-.pp em{margin-inline-start:auto;font:500 12px var(--mono);font-style:normal;border:1.5px solid var(--green);color:var(--green);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none}
-.scr .go{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:12px;padding:13px;font:600 14px var(--body);margin-top:14px}
-.scr p{font:400 10.5px var(--mono);color:var(--muted);text-align:center;margin-top:10px}
-@media(max-width:900px){.cg{grid-template-columns:1fr}.phone{max-width:340px;margin-inline:auto}.feat{grid-template-columns:1fr}.feat div{border-inline-end:0!important;padding-inline-start:0!important}}
-</style>
-<section id="concept">
+<section class="phead" data-page="where" id="where-head" style="--c:var(--blue)">
 <div class="wrap">
-<p class="num" data-t="39">02 <b>/ Le concept</b></p>
+<p class="num" data-t="405">Le lieu</p>
+<h1 class="ptitle"><em>Where</em> beautiful minds meet up.</h1>
+<p class="lead" data-t="411">À la bibliothèque, et partout où l'on vient déjà apprendre : le lieu devient un cerveau collectif.</p>
+<div class="chips"><a data-t="2" href="#concept">Library Brain</a><a data-t="450" href="#images">Le prototype en images</a><a data-t="7" href="#partenaires">Partenaires</a></div>
+</div>
+</section>
+<section data-page="where" id="concept">
+<div class="wrap">
+<p class="num" data-t="39">01 <b>/ Le concept</b></p>
 <div class="cg">
 <div>
 <h2 data-t="40">Le Library Brain : chaque personne présente est un neurone.</h2>
@@ -221,42 +353,7 @@ blockquote{margin:0;font:600 clamp(24px,3vw,36px)/1.22 var(--disp);letter-spacin
 </div>
 </div>
 </section>
-<style>
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;counter-reset:s;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--blue),var(--green),var(--coral),var(--gold),var(--cyan));opacity:.6}
-.st{padding-inline-end:22px;position:relative}
-.st::before{counter-increment:s;content:counter(s);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--c);color:var(--c);font:800 22px var(--disp);margin-bottom:22px;box-shadow:0 0 24px -6px var(--c)}
-.st h3{font-size:22px;font-weight:600;margin-bottom:8px}.st p{color:var(--muted);font-size:15.5px}
-.note{margin-top:48px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;color:var(--muted)}.note b{color:var(--ink)}
-.pill{font:500 12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
-@media(max-width:900px){.steps{grid-template-columns:1fr;gap:26px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto;background:var(--line)}.st{display:grid;grid-template-columns:54px 1fr;column-gap:18px;padding:0}.st::before{grid-row:span 2;margin:0}.st h3{align-self:end}}
-</style>
-<section id="etapes">
-<div class="wrap">
-<p class="num" data-t="59">03 <b>/ Comment ça marche</b></p>
-<h2 data-t="60">Voir qui est là. Réserver. Se rencontrer.</h2>
-<div class="steps">
-<div class="st" style="--c:var(--blue)"><h3 data-t="61">Question</h3><p data-t="62">Je pose une question ou une thèse.</p></div>
-<div class="st" style="--c:var(--green)"><h3 data-t="63">Candidats</h3><p data-t="64">3 à 4 personnes compétentes, présentes près de moi.</p></div>
-<div class="st" style="--c:var(--coral)"><h3 data-t="65">Réservation</h3><p data-t="66">20 minutes dans un lieu public vérifié, en un clic.</p></div>
-<div class="st" style="--c:var(--gold)"><h3 data-t="67">Rencontre</h3><p data-t="68">On se retrouve sur place, à la table indiquée.</p></div>
-<div class="st" style="--c:var(--cyan)"><h3 data-t="69">Feedback</h3><p data-t="70">Avis, réputation et points WD pour chacun.</p></div>
-</div>
-<div class="note" data-t="71"><span><b>Un coup de pouce pour briser la glace.</b> L'application explique pourquoi rencontrer cette personne et propose des questions pour démarrer.</span><span class="pill">Français</span><span class="pill">العربية</span><span class="pill">English</span></div>
-</div>
-</section>
-<style>
-figure{margin:0}
-.gal{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin-top:48px;align-items:start}
-.shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000;position:relative}
-.shot img{display:block;width:100%;height:100%;object-fit:cover}
-.big{aspect-ratio:16/10}
-.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.phs .shot{aspect-ratio:1170/2532;border-radius:14px}
-figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
-@media(max-width:900px){.gal{grid-template-columns:1fr}}
-</style>
-<section id="images">
+<section data-page="where" id="images">
 <div class="wrap">
 <p class="num" data-t="320">Le prototype <b>/ en images</b></p>
 <h2 data-t="321">Déjà en ligne, déjà utilisable.</h2>
@@ -271,55 +368,56 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 <p class="demo" data-t="326" style="text-align:start;margin-top:22px">Captures du prototype, avec des profils de démonstration fictifs.</p>
 </div>
 </section>
-<style>
-#wd{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 60%)}
-#wd .num{color:var(--gold)}
-.wdg{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-.coin{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font:800 26px var(--disp);color:var(--gold);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px rgba(255,255,255,.5),0 0 40px rgba(255,255,255,.3);margin-bottom:26px}
-.tri{display:grid;gap:0;margin-top:34px}.tri div{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}.tri b{font:800 19px var(--disp);color:var(--gold);letter-spacing:.02em;text-transform:uppercase}.tri span{color:var(--muted)}
-.emt{background:var(--panel);border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:34px}
-.emt .f{font:800 clamp(52px,7vw,88px)/1 var(--disp);letter-spacing:-.03em}.emt .f sup{font-size:.45em;color:var(--gold)}
-.emt .k{font:400 13px var(--mono);color:var(--muted);letter-spacing:.08em;margin:10px 0 24px;display:block}
-.emt ul{list-style:none;margin:0;padding:0}.emt li{padding:13px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15.5px}.emt li b{color:var(--ink);font-weight:600}
-@media(max-width:900px){.wdg{grid-template-columns:1fr}.tri div{grid-template-columns:1fr;gap:2px}}
-</style>
-<section id="wd">
-<div class="wrap wdg">
-<div>
-<p class="num" data-t="72">04 <b>/ White Dinar</b></p>
-<div class="coinwrap"><div class="coin" data-t="73">WD</div></div>
-<h2 data-t="74">Le savoir partagé a une valeur. Le WD la mesure.</h2>
-<p class="lead" data-t="75">Chaque échange génère des White Dinars, calculés selon le nombre de rencontres, leur intensité et les avis reçus. Ils construisent votre réputation, votre place au Top 10 et vos badges.</p>
-<p class="origin" data-t="360">Le White Dinar vient d'un roman : il reprend la monnaie blanche utilisée dans <a class="lnk" href="https://www.amazon.com/dp/B0H8KD1CNM" rel="noopener" target="_blank"><i>La Mémoire Kantique</i></a>, de Redha Chawki Aggoun.</p>
-<div class="tri">
-<div data-t="76"><b>Gagner</b><span>en partageant son savoir.</span></div>
-<div data-t="77"><b>Dépenser</b><span>pour des services et des privilèges.</span></div>
-<div data-t="78"><b>Investir</b><span>dans son futur et sa communauté.</span></div>
-</div>
-</div>
-<div class="emt">
-<div class="f" data-t="79">E = MT<sup>2</sup></div>
-<span class="k" data-t="80">ÉNERGIE = MONEY × TEMPS²  ·  le « sweet spot » de l'apprentissage</span>
-<ul>
-<li data-t="81"><b>Énergie.</b> La passion et l'envie d'apprendre et de transmettre.</li>
-<li data-t="82"><b>Temps.</b> Des créneaux courts et flexibles qui s'adaptent à la journée de chacun.</li>
-<li data-t="83"><b>Argent.</b> Une valorisation équitable des connaissances et des compétences.</li>
-</ul>
+<section data-page="where" id="partenaires">
+<div class="wrap">
+<p class="num" data-t="190">02 <b>/ Partenaires</b></p>
+<h2 data-t="191">lovLYBrain s'installe là où l'on vient déjà apprendre.</h2>
+<p class="lead" data-t="192">Les bibliothèques d'abord, puis tous les lieux qui favorisent la rencontre. Vous animez l'un de ces espaces ? Parlons-en.</p>
+<div class="pg">
+<div class="pt"><span class="k" data-t="193">Lieux</span><h3 data-t="194">Bibliothèques</h3><p data-t="195">Nationales, municipales et universitaires : le point de départ du projet.</p></div>
+<div class="pt"><span class="k" data-t="196">Savoir</span><h3 data-t="197">Universités &amp; écoles</h3><p data-t="198">Campus, bibliothèques universitaires et communautés étudiantes.</p></div>
+<div class="pt"><span class="k" data-t="199">Écosystème</span><h3 data-t="200">Incubateurs &amp; coworkings</h3><p data-t="201">Des espaces où les compétences se croisent déjà.</p></div>
+<div class="pt"><span class="k" data-t="202">Culture</span><h3 data-t="203">Centres culturels &amp; cafés</h3><p data-t="204">Maisons de jeunes, cafés et lieux de vie de quartier.</p></div>
+
+
+
+
 </div>
 </div>
 </section>
-<style>
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 22px}
-.tabs button{font:600 15px var(--body);padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pane{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pane[hidden]{display:none}
-.pane .card{min-height:190px;display:flex;flex-direction:column}.pane .card h3{font-size:21px;margin-top:auto}.pane .card .k{margin-bottom:20px;color:var(--cyan)}
-.ex{margin-top:26px;color:var(--muted);font-size:15.5px;max-width:80ch;border-inline-start:2px solid var(--blue);padding-inline-start:18px}
-@media(max-width:900px){.pane{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pane{grid-template-columns:1fr}}
-</style>
-<section id="pour-qui">
+<section class="phead" data-page="minds" id="minds-head" style="--c:var(--coral)">
 <div class="wrap">
-<p class="num" data-t="84">05 <b>/ Pour qui</b></p>
+<p class="num" data-t="406">Les personnes</p>
+<h1 class="ptitle">Where <em>beautiful minds</em> meet up.</h1>
+<p class="lead" data-t="413">Des milliers de cerveaux brillants se côtoient sans jamais se parler. Ils sont le cœur de lovLYBrain.</p>
+<div class="chips"><a data-t="1" href="#constat">Le constat</a><a data-t="5" href="#pour-qui">Pour qui</a><a data-t="451" href="#difference">Ce qui nous distingue</a></div>
+</div>
+</section>
+<section data-page="minds" id="constat">
+<div class="wrap">
+<p class="num" data-t="23">01 <b>/ Le constat</b></p>
+<div class="two">
+<div>
+<h2 data-t="24">Des milliers d'esprits brillants, assis côte à côte, qui ne se parlent pas.</h2>
+<ul class="plist">
+<li data-t="25"><b>—</b>Déconnexion sociale et intellectuelle</li>
+<li data-t="26"><b>—</b>Isolement numérique et consommation passive de contenu</li>
+<li data-t="27"><b>—</b>Peu d'occasions de valoriser ses compétences en étudiant</li>
+<li data-t="28"><b>—</b>Des bibliothèques sous-exploitées, qui peinent à attirer</li>
+</ul>
+</div>
+<blockquote data-t="29">« Curieuse époque où l'humanité possède un accès illimité à l'information, mais manque encore d'endroits intelligents pour faire se rencontrer les cerveaux. »</blockquote>
+</div>
+<div class="g3">
+<div class="card q" style="--c:var(--blue)"><span class="k" data-t="30">Sociétés</span><h3 data-t="31">Plus d'intelligence collective</h3><p data-t="32">Comment renforcer l'esprit critique, l'intelligence individuelle et collective, et la prospérité ? Une ambition au service de l'ODD 17 de l'ONU.</p></div>
+<div class="card q" style="--c:var(--green)"><span class="k" data-t="33">Bibliothèques</span><h3 data-t="34">Des lieux qui attirent</h3><p data-t="35">Comment les réinventer pour accueillir un public plus large et en faire des hubs d'échange, de rencontre et d'apprentissage ?</p></div>
+<div class="card q" style="--c:var(--coral)"><span class="k" data-t="36">Étudiants</span><h3 data-t="37">Apprendre et gagner</h3><p data-t="38">Comment enrichir leur expérience d'apprentissage tout en soutenant leur autonomie financière ?</p></div>
+</div>
+</div>
+</section>
+<section data-page="minds" id="pour-qui">
+<div class="wrap">
+<p class="num" data-t="84">02 <b>/ Pour qui</b></p>
 <h2 data-t="85">Pour tous ceux qui veulent apprendre et partager.</h2>
 <div aria-label="Publics" class="tabs" role="tablist">
 <button aria-controls="p0" aria-selected="true" data-t="86" id="tb0" role="tab">Étudiants</button>
@@ -354,21 +452,9 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 <p class="ex" data-t="138">Par exemple : à Alger, un étudiant réserve une session avec un doctorant en IA. À Oran, un touriste rencontre un étudiant en histoire. À Constantine, une jeune entrepreneure échange avec un ingénieur en énergies renouvelables.</p>
 </div>
 </section>
-<style>
-.dg{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-top:48px}
-.map{position:relative;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:14px}
-.map div{padding:18px;color:var(--muted);border:0 solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:4px}.map div b{font:600 16px var(--disp);color:var(--ink)}
-.map div:nth-child(1){border-inline-end-width:1px;border-bottom-width:1px}.map div:nth-child(2){border-bottom-width:1px}.map div:nth-child(3){border-inline-end-width:1px}
-.map .us{background:radial-gradient(circle at 50% 50%,rgba(47,125,246,.3),rgba(47,125,246,.06));}.map .us b{font-size:22px}
-.ax{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;margin-top:10px}
-.vals{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
-.vals div{padding:20px 0;padding-inline-end:20px;border-bottom:1px solid var(--line)}.vals div:nth-child(odd){border-inline-end:1px solid var(--line)}.vals div:nth-child(even){padding-inline-start:22px}
-.vals b{font:600 18px var(--disp);display:block}.vals span{color:var(--muted);font-size:15px}
-@media(max-width:900px){.dg{grid-template-columns:1fr}.vals{grid-template-columns:1fr}.vals div{border-inline-end:0!important;padding-inline-start:0!important}}
-</style>
-<section id="difference">
+<section data-page="minds" id="difference">
 <div class="wrap">
-<p class="num" data-t="139">06 <b>/ Ce qui nous distingue</b></p>
+<p class="num" data-t="139">03 <b>/ Ce qui nous distingue</b></p>
 <h2 data-t="140">Entre les réseaux sociaux et l'e-learning, une catégorie nouvelle.</h2>
 <p class="lead" data-t="152">En 50 secondes : où se situe lovLYBrain entre LinkedIn, Facebook, Instagram et les plateformes de rencontre. Commenté en anglais, avec musique.</p>
 <div class="film" style="margin-bottom:64px"><video controls="" playsinline="" poster="media/niche-film-poster.jpg" preload="metadata" src="media/lovlybrain-niche-film.mp4"></video></div>
@@ -393,66 +479,76 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 </div>
 </div>
 </section>
-<style>
-.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
-.ph{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}
-.ph.now{border-color:rgba(47,208,88,.5)}.ph .when{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.ph.now .when::after{content:"en cours";margin-inline-start:10px;color:var(--green)}
-.ph h3{font-size:26px;font-weight:800;margin:14px 0 22px}
-.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
-.kp b{display:block;font:800 26px/1.1 var(--disp);font-variant-numeric:tabular-nums}.kp span{font-size:13px;color:var(--muted)}
-.ph ul{margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15.5px}.ph li{padding:7px 0;padding-inline-start:20px;position:relative}.ph li::before{content:"";position:absolute;inset-inline-start:0;top:17px;width:8px;height:1.5px;background:var(--cyan)}
-@media(max-width:900px){.rm{grid-template-columns:1fr}}
-</style>
-
-<style>
-.team{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:48px}
-.tm{display:flex;gap:18px;align-items:center}
-.tm .a{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--disp);background:linear-gradient(135deg,var(--coral),var(--blue));flex:none}
-.open .a{background:none;border:1.5px dashed rgba(255,255,255,.4);color:var(--muted)}
-.tm h3{font-size:21px;font-weight:600}.tm p{color:var(--muted);font-size:15px}.open a{color:var(--cyan);font-size:14.5px;font-weight:600}
-@media(max-width:900px){.team{grid-template-columns:1fr}}
-</style>
-
-<style>
-.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-.pt{border:1px solid var(--line);border-radius:18px;padding:24px;min-height:170px;display:flex;flex-direction:column;background:var(--panel)}
-.pt .k{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}.pt h3{font-size:20px;font-weight:600;margin:auto 0 6px}.pt p{color:var(--muted);font-size:15px}
-.tba{border-style:dashed;background:none;align-items:center;justify-content:center;text-align:center;color:var(--muted);font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:900px){.pg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pg{grid-template-columns:1fr}}
-</style>
-<section id="partenaires">
+<section class="phead" data-page="meet" id="meet-head" style="--c:var(--green)">
 <div class="wrap">
-<p class="num" data-t="190">07 <b>/ Partenaires</b></p>
-<h2 data-t="191">lovLYBrain s'installe là où l'on vient déjà apprendre.</h2>
-<p class="lead" data-t="192">Les bibliothèques d'abord, puis tous les lieux qui favorisent la rencontre. Vous animez l'un de ces espaces ? Parlons-en.</p>
-<div class="pg">
-<div class="pt"><span class="k" data-t="193">Lieux</span><h3 data-t="194">Bibliothèques</h3><p data-t="195">Nationales, municipales et universitaires : le point de départ du projet.</p></div>
-<div class="pt"><span class="k" data-t="196">Savoir</span><h3 data-t="197">Universités &amp; écoles</h3><p data-t="198">Campus, bibliothèques universitaires et communautés étudiantes.</p></div>
-<div class="pt"><span class="k" data-t="199">Écosystème</span><h3 data-t="200">Incubateurs &amp; coworkings</h3><p data-t="201">Des espaces où les compétences se croisent déjà.</p></div>
-<div class="pt"><span class="k" data-t="202">Culture</span><h3 data-t="203">Centres culturels &amp; cafés</h3><p data-t="204">Maisons de jeunes, cafés et lieux de vie de quartier.</p></div>
-
-
-
-
+<p class="num" data-t="407">La rencontre</p>
+<h1 class="ptitle">Where beautiful minds <em>meet up</em>.</h1>
+<p class="lead" data-t="415">Voir qui est là, réserver vingt minutes, se rencontrer sur place.</p>
+<div class="chips"><a data-t="452" href="#etapes">Les étapes</a><a data-t="453" href="#film">Les films</a><a data-t="4" href="#wd">White Dinar</a></div>
+</div>
+</section>
+<section data-page="meet" id="etapes">
+<div class="wrap">
+<p class="num" data-t="59">01 <b>/ Comment ça marche</b></p>
+<h2 data-t="60">Voir qui est là. Réserver. Se rencontrer.</h2>
+<div class="steps">
+<div class="st" style="--c:var(--blue)"><h3 data-t="61">Question</h3><p data-t="62">Je pose une question ou une thèse.</p></div>
+<div class="st" style="--c:var(--green)"><h3 data-t="63">Candidats</h3><p data-t="64">3 à 4 personnes compétentes, présentes près de moi.</p></div>
+<div class="st" style="--c:var(--coral)"><h3 data-t="65">Réservation</h3><p data-t="66">20 minutes dans un lieu public vérifié, en un clic.</p></div>
+<div class="st" style="--c:var(--gold)"><h3 data-t="67">Rencontre</h3><p data-t="68">On se retrouve sur place, à la table indiquée.</p></div>
+<div class="st" style="--c:var(--cyan)"><h3 data-t="69">Feedback</h3><p data-t="70">Avis, réputation et points WD pour chacun.</p></div>
+</div>
+<div class="note" data-t="71"><span><b>Un coup de pouce pour briser la glace.</b> L'application explique pourquoi rencontrer cette personne et propose des questions pour démarrer.</span><span class="pill">Français</span><span class="pill">العربية</span><span class="pill">English</span></div>
+</div>
+</section>
+<section data-page="meet" id="film">
+<div class="wrap">
+<p class="num" data-t="330">Le film <b>/ 27 secondes</b></p>
+<h2 data-t="331">Une rencontre en bibliothèque, en moins de trente secondes.</h2>
+<p class="lead" data-t="332">Un court film d'animation, commenté en anglais : deux lecteurs dans la même bibliothèque, un même sujet, vingt minutes à la même table, et des White Dinars pour chacun. Activez le son pour l'entendre.</p>
+<div class="film"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="media/film-poster.jpg" preload="metadata" src="media/lovlybrain-film.mp4"></video></div>
+<p class="num" data-t="333" style="margin-top:72px">Le film <b>/ la visiteuse</b></p>
+<h2 data-t="334">Une visiteuse a trouvé un guide. Un étudiant a trouvé un avenir.</h2>
+<p class="lead" data-t="335">Emma visite Alger. Dans lovLYBrain, elle voit qu'un étudiant en histoire de la ville est présent à la Bibliothèque nationale, réserve vingt minutes avec lui, et ils se rencontrent. Un an plus tard, elle l'aide à obtenir un stage dans son pays. Commenté en anglais, avec musique.</p>
+<div class="film"><video controls="" playsinline="" poster="media/visitor-film-poster.jpg" preload="metadata" src="media/lovlybrain-visitor-film.mp4"></video></div>
+</div>
+</section>
+<section data-page="meet" id="wd">
+<div class="wrap wdg">
+<div>
+<p class="num" data-t="72">02 <b>/ White Dinar</b></p>
+<div class="coinwrap"><div class="coin" data-t="73">WD</div></div>
+<h2 data-t="74">Le savoir partagé a une valeur. Le WD la mesure.</h2>
+<p class="lead" data-t="75">Chaque échange génère des White Dinars, calculés selon le nombre de rencontres, leur intensité et les avis reçus. Ils construisent votre réputation, votre place au Top 10 et vos badges.</p>
+<p class="origin" data-t="360">Le White Dinar vient d'un roman : il reprend la monnaie blanche utilisée dans <a class="lnk" href="https://www.amazon.com/dp/B0H8KD1CNM" rel="noopener" target="_blank"><i>La Mémoire Kantique</i></a>, de Redha Chawki Aggoun.</p>
+<div class="tri">
+<div data-t="76"><b>Gagner</b><span>en partageant son savoir.</span></div>
+<div data-t="77"><b>Dépenser</b><span>pour des services et des privilèges.</span></div>
+<div data-t="78"><b>Investir</b><span>dans son futur et sa communauté.</span></div>
+</div>
+</div>
+<div class="emt">
+<div class="f" data-t="79">E = MT<sup>2</sup></div>
+<span class="k" data-t="80">ÉNERGIE = MONEY × TEMPS²  ·  le « sweet spot » de l'apprentissage</span>
+<ul>
+<li data-t="81"><b>Énergie.</b> La passion et l'envie d'apprendre et de transmettre.</li>
+<li data-t="82"><b>Temps.</b> Des créneaux courts et flexibles qui s'adaptent à la journée de chacun.</li>
+<li data-t="83"><b>Argent.</b> Une valorisation équitable des connaissances et des compétences.</li>
+</ul>
 </div>
 </div>
 </section>
-<style>
-.sg{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
-.who{display:flex;gap:16px;align-items:center;margin-top:36px}
-.who .a{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--disp);background:linear-gradient(135deg,var(--coral),var(--blue));flex:none;direction:ltr}
-.lnk{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.origin{margin-top:18px;max-width:62ch;font-size:17px;border-inline-start:2px solid #fff;padding-inline-start:16px}.bio{margin-top:22px;color:var(--muted);font-size:17px;max-width:46ch}.who b{display:block;font:600 19px var(--disp)}.who span{color:var(--muted);font-size:15px}
-.tale{display:grid;gap:0}
-.tale div{padding:26px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:baseline}
-.tale div:last-child{border-bottom:1px solid var(--line)}
-.tale h3{font:500 13px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
-.tale p{font-size:19px;line-height:1.55}
-@media(max-width:900px){.sg{grid-template-columns:1fr;gap:36px}.tale div{grid-template-columns:1fr;gap:6px}}
-</style>
-<section id="histoire">
+<section class="phead" data-page="story" id="story-head" style="--c:#fff">
 <div class="wrap">
-<p class="num" data-t="300">08 <b>/ L'histoire</b></p>
+<p class="num" data-t="404">L'histoire</p>
+<h1 class="ptitle">Where beautiful minds meet up.</h1>
+<p class="lead" data-t="417">L'histoire derrière l'idée, et celui qui la porte.</p>
+
+</div>
+</section>
+<section data-page="story" id="histoire">
+<div class="wrap">
+<p class="num" data-t="300">01 <b>/ L'histoire</b></p>
 <div class="sg">
 <div>
 <h2 data-t="301">Tout a commencé par une curiosité de doctorant.</h2>
@@ -470,17 +566,6 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
 </div>
 </div>
 </section>
-<style>
-#contact{background:radial-gradient(70% 120% at 50% 100%,rgba(47,125,246,.22),transparent 70%)}
-.end{text-align:center}.end h2{max-width:16ch;margin-inline:auto;font-size:clamp(40px,6.4vw,78px)}.end .lead{margin-inline:auto}.end .cta{justify-content:center}
-.eq{font:600 clamp(17px,2vw,22px)/1.4 var(--disp);margin-top:54px;color:var(--muted)}.eq .logo{font-size:1.15em;color:var(--ink)}.eq i{font-style:normal;color:var(--coral)}
-footer{border-top:1px solid var(--line);padding:56px 0 36px;font-size:15px;color:var(--muted)}
-.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:36px}
-.fg h4{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 16px}.fg a{display:block;padding:4px 0}.fg a:hover{color:var(--ink)}
-.fg p{max-width:34ch;margin-top:14px}
-.cp{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13.5px}
-@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fg{grid-template-columns:1fr}}
-</style>
 <section id="contact">
 <canvas id="net" aria-hidden="true"></canvas>
 <div class="wrap end">
@@ -581,7 +666,7 @@ html[lang=ar] .wd{padding-top:.3em;margin-top:-.3em;padding-bottom:.35em;margin-
   n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');m.setAttribute('aria-expanded','false')}});
 
   // languages: French is the page itself; EN and AR replace each numbered block
-  var TR={"en": {"0": "Menu", "1": "The problem", "2": "Library Brain", "3": "How it works", "4": "White Dinar", "5": "Who it's for", "7": "Partners", "8": "Try the prototype", "9": "<i>●<\/i> Prototype online · Algeria &amp; France", "10": "The library becomes a collective <em>brain<\/em>.", "12": "lovLYBrain shows who is around you and what each person knows, then lets you book 20 minutes of conversation in person, at the next table.", "13": "Try the prototype →", "14": "Host lovLYBrain at your venue", "15": "<span style=\"--c:#2f7df6\">Science &amp; AI<\/span><span style=\"--c:#ff2b3d\">Health<\/span><span style=\"--c:#2fd058\">Humanities &amp; society<\/span><span style=\"--c:#fff\">You<\/span>", "16": "Demonstration view, fictional data", "17": "<b>20<small>min<\/small><\/b><span>the length of a micro-session<\/span>", "18": "<b>100<small>%<\/small><\/b><span>in person, in a verified public place<\/span>", "19": "<b>3<\/b><span>languages: French, Arabic, English<\/span>", "20": "<b>1<\/b><span>click to book a meeting<\/span>", "21": "<span>Libraries<\/span><span>Universities<\/span><span>Cafés<\/span><span>Coworking spaces<\/span><span>Incubators<\/span><span>Cultural centres<\/span><span>Youth centres<\/span><span>Campuses<\/span><span>Hotels<\/span><span>Airports<\/span>", "22": "<span>Micro-sessions<\/span><span>Matching<\/span><span>Library Brain<\/span><span>White Dinar<\/span><span>Reputation<\/span><span>Top 10<\/span><span>Badges<\/span><span>Honest feedback<\/span><span>Local mentoring<\/span>", "23": "01 <b>/ The problem<\/b>", "24": "Thousands of brilliant minds sit side by side and never speak.", "25": "<b>—<\/b>Social and intellectual disconnection", "26": "<b>—<\/b>Digital isolation and passive content consumption", "27": "<b>—<\/b>Few chances to earn from your skills while studying", "28": "<b>—<\/b>Under-used libraries that struggle to attract people", "29": "“A curious age: humanity has unlimited access to information, yet still lacks intelligent places where minds can meet.”", "30": "Societies", "31": "More collective intelligence", "32": "How can we strengthen critical thinking, individual and collective intelligence, and prosperity? An ambition that serves UN Sustainable Development Goal 17.", "33": "Libraries", "34": "Places that draw people in", "35": "How can they be reinvented to welcome a wider public and become hubs for exchange, meeting and learning?", "36": "Students", "37": "Learn and earn", "38": "How can we enrich their learning experience while supporting their financial independence?", "39": "02 <b>/ The concept<\/b>", "40": "The Library Brain: every person present is a neuron.", "41": "The place becomes a collective brain. Skills and needs are visible in real time, so that someone who has mastered a subject meets someone who wants to learn it. In time, interactive screens will display it inside libraries.", "42": "<b>Who is here, right now<\/b><span>The people present, place by place.<\/span>", "43": "<b>Grouped by field<\/b><span>Science, health, humanities… in colour, with you at the centre.<\/span>", "44": "<b>One tap is enough<\/b><span>Their topics, their availability, the table where to find them.<\/span>", "45": "<b>Book 20 min here<\/b><span>In one click, then you meet on the spot.<\/span>", "46": "Who is here today?", "47": "Central library · 128 people", "49": "<b>Sarah K.<\/b><span>Data science · AI<\/span><i>● Available<\/i>", "52": "<b>Amine B.<\/b><span>Mathematics · Algorithms<\/span><i>● Available<\/i>", "55": "<b>Yasmine D.<\/b><span>Digital marketing<\/span><i>● Available<\/i>", "57": "Book a micro-session", "58": "Fictional demo profiles", "59": "03 <b>/ How it works<\/b>", "60": "See who is here. Book. Meet.", "61": "Question", "62": "I ask a question or put forward an idea.", "63": "Candidates", "64": "3 to 4 knowledgeable people, present near me.", "65": "Booking", "66": "20 minutes in a verified public place, in one click.", "67": "Meeting", "68": "We meet on the spot, at the table shown.", "69": "Feedback", "70": "Reviews, reputation and WD points for both.", "71": "<span><b>A nudge to break the ice.<\/b> The app explains why this person is worth meeting and suggests questions to get started.<\/span><span class=\"pill\">Français<\/span><span class=\"pill\">العربية<\/span><span class=\"pill\">English<\/span>", "72": "04 <b>/ White Dinar<\/b>", "74": "Shared knowledge has value. The WD measures it.", "75": "Every exchange generates White Dinars, calculated from the number of meetings, their intensity and the reviews received. They build your reputation, your place in the Top 10 and your badges.", "76": "<b>Earn<\/b><span>by sharing what you know.<\/span>", "77": "<b>Spend<\/b><span>on services and privileges.<\/span>", "78": "<b>Invest<\/b><span>in your future and your community.<\/span>", "80": "ENERGY = MONEY × TIME²  ·  the learning sweet spot", "81": "<b>Energy.<\/b> The passion and drive to learn and to pass knowledge on.", "82": "<b>Time.<\/b> Short, flexible slots that fit into anyone's day.", "83": "<b>Money.<\/b> Fair recognition of knowledge and skills.", "84": "05 <b>/ Who it's for<\/b>", "85": "For everyone who wants to learn and share.", "86": "Students", "87": "Experts &amp; mentors", "88": "Libraries &amp; venues", "89": "Tourists &amp; diaspora", "91": "Understand fast", "92": "A knowledgeable person a few metres away, instead of an hour of searching.", "94": "Revise together", "95": "Find those working on the same subject, at the same moment.", "97": "Extra income", "98": "Earn from what you know without leaving your place of study.", "100": "A reputation", "101": "Reviews, badges and rankings that show what you bring.", "103": "Pass it on", "104": "Share hands-on experience with those who need it.", "106": "Gain visibility", "107": "Become known to local communities and young talent.", "109": "Build a reputation", "110": "Honest reviews after every meeting.", "112": "Bridge two worlds", "113": "Connect academia with the world of business.", "115": "Attract young people", "116": "A new reason to come, beyond borrowing books and silence.", "118": "Bring the place to life", "119": "Visible exchanges, a lively space, a modern image.", "121": "Prove your impact", "122": "Anonymised usage data to steer and to report.", "124": "Elsewhere too", "125": "Cafés, universities, coworking spaces, incubators, cultural centres.", "127": "Discover differently", "128": "Enter a culture by talking with those who study it.", "130": "Meet talent", "131": "Talk with the country's students and young professionals.", "133": "Lend a hand", "134": "Give 20 minutes of your expertise during a stay.", "136": "Stay in touch", "137": "Connections that continue after the trip.", "138": "For example: in Algiers, a student books a session with a PhD candidate in AI. In Oran, a tourist meets a history student. In Constantine, a young entrepreneur talks with a renewable-energy engineer.", "139": "06 <b>/ What sets us apart<\/b>", "140": "Between social networks and e-learning, a new category.", "141": "<b>E-learning<\/b>Online courses, remote tutoring", "142": "<b>lovLYBrain<\/b><span style=\"color:var(--ink)\">Learning together, in person<\/span>", "143": "<b>Social networks<\/b>Feeds, messaging", "144": "<b>Meetups &amp; events<\/b>Outings, gatherings", "145": "<span>← Virtual<\/span><span>↑ Learning · Socialising ↓<\/span><span>Real →<\/span>", "146": "<b>Real meetings<\/b><span>The exchange happens face to face, in a public place.<\/span>", "147": "<b>Library Brain<\/b><span>See and stimulate the human interactions of the place.<\/span>", "148": "<b>Knowledge economy<\/b><span>The WD rewards what you pass on.<\/span>", "149": "<b>Time saved<\/b><span>The right person, nearby, right away.<\/span>", "150": "<b>Quality over quantity<\/b><span>The impact of an exchange matters more than the content consumed.<\/span>", "151": "<b>Living libraries<\/b><span>New audiences and a modern image.<\/span>", "152": "In 50 seconds: where lovLYBrain stands among LinkedIn, Facebook, Instagram and dating platforms. Narration in English, with music.", "190": "07 <b>/ Partners<\/b>", "191": "lovLYBrain sets up wherever people already come to learn.", "192": "Libraries first, then every place that encourages people to meet. Do you run one of these spaces? Let's talk.", "193": "Venues", "194": "Libraries", "195": "National, municipal and university libraries: where the project begins.", "196": "Knowledge", "197": "Universities &amp; schools", "198": "Campuses, university libraries and student communities.", "199": "Ecosystem", "200": "Incubators &amp; coworking spaces", "201": "Spaces where skills already cross paths.", "202": "Culture", "203": "Cultural centres &amp; cafés", "204": "Youth centres, cafés and neighbourhood meeting places.", "213": "Let's bring minds together.", "214": "Try the prototype, or write to us to host lovLYBrain at your venue.", "215": "Try the prototype →", "217": "<i>♥<\/i> Love of knowledge and sharing + bright minds meeting = <span class=\"logo\">lov<span class=\"l\">L<\/span><span class=\"y\">Y<\/span><span class=\"b\">B<\/span>rain<\/span>", "218": "Turning libraries into hubs of collective intelligence and real human encounters.", "219": "The project", "220": "The problem", "221": "Library Brain", "222": "How it works", "223": "White Dinar", "224": "Take part", "225": "Who it's for", "228": "Partner venues", "229": "Contact", "231": "Founder's LinkedIn", "233": "<span>© <span id=\"yr\">2026<\/span> lovLYBrain · Dr. Redha Chawki Aggoun<\/span><span>LYB = Library. The Y and its two dots: two people in dialogue.<\/span>", "300": "08 <b>/ The story<\/b>", "301": "It all began with a doctoral student's curiosity.", "302": "Dr. Redha Chawki Aggoun", "303": "Founder of lovLYBrain", "304": "The curiosity", "305": "During his doctorate, Redha Chawki Aggoun asked himself a curious question: what if you could scan a library the way you scan a brain, and see in real time what all those minds are studying?", "306": "The image", "307": "The picture stayed with him: one luminous brain made of hundreds of brains, where every subject has its own colour. The Library Brain.", "308": "The idea", "309": "Then came the next thought. If you can see who is studying what, you can also connect those people: the one trying to understand and the one who knows, sitting a few tables apart. lovLYBrain was born there.", "310": "The story", "311": "The story", "320": "The prototype <b>/ in pictures<\/b>", "321": "Already online, already usable.", "322": "The prototype's Library Brain: the people present, by place and by field.", "323": "Verified members present", "324": "In-person meeting booked", "325": "Reward shared in WD", "326": "Screenshots of the prototype, with fictional demo profiles.", "327": "Illustration: the Library Brain above a library.", "330": "The film <b>/ 27 seconds<\/b>", "331": "One meeting in the library, in under thirty seconds.", "332": "An animated short with narration in English: two readers in the same library, the same subject, twenty minutes at the same table, and White Dinars for both. Turn the sound on to hear it.", "333": "The film <b>/ the visitor<\/b>", "334": "A visitor found a guide. A student found a future.", "335": "Emma is visiting Algiers. In lovLYBrain she sees that a student of the city's history is at the National Library, books twenty minutes with him, and they meet. A year later, she helps him get an internship in her country. Narration in English, with music.", "340": "Film narration: synthetic voices. First film: LibriTTS (CC BY 4.0). Other films: Kokoro (Apache 2.0), original music.", "350": "A Doctor of Business Administration and an engineer by training, Redha Chawki Aggoun has more than twenty years of international experience. He is also the author of the novel <i>The Kantic Memory<\/i>: lovLYBrain's White Dinar takes up the white currency used in the novel. He founded lovLYBrain so that libraries become places where minds meet again.", "351": "View his LinkedIn profile", "352": "The novel on Amazon", "360": "The White Dinar comes from a novel: it takes up the white currency used in <a class=\"lnk\" href=\"https://www.amazon.com/dp/B0H8KD1CNM\" target=\"_blank\" rel=\"noopener\"><i>The Kantic Memory<\/i><\/a>, by Redha Chawki Aggoun."}, "ar": {"0": "القائمة", "1": "المشكلة", "2": "Library Brain", "3": "كيف يعمل", "4": "الدينار الأبيض", "5": "لمن", "7": "الشركاء", "8": "جرّب النموذج", "9": "<i>●<\/i> النموذج الأولي متاح · الجزائر وفرنسا", "10": "المكتبة تصير <em>عقلاً<\/em> جماعياً.", "12": "يُريك lovLYBrain مَن حولك وما يعرفه كلّ واحد منهم، ويتيح لك حجز 20 دقيقة من الحوار وجهاً لوجه، على الطاولة المجاورة.", "13": "جرّب النموذج ←", "14": "استضف lovLYBrain في فضائك", "15": "<span style=\"--c:#2f7df6\">العلوم والذكاء الاصطناعي<\/span><span style=\"--c:#ff2b3d\">الصحة<\/span><span style=\"--c:#2fd058\">الآداب والمجتمع<\/span><span style=\"--c:#fff\">أنت<\/span>", "16": "عرض توضيحي ببيانات غير حقيقية", "17": "<b>20<small>د<\/small><\/b><span>مدّة الجلسة القصيرة<\/span>", "18": "<b>100<small>%<\/small><\/b><span>لقاء حضوري في مكان عام موثوق<\/span>", "19": "<b>3<\/b><span>لغات: العربية والفرنسية والإنجليزية<\/span>", "20": "<b>1<\/b><span>نقرة واحدة لحجز لقاء<\/span>", "21": "<span>المكتبات<\/span><span>الجامعات<\/span><span>المقاهي<\/span><span>فضاءات العمل المشترك<\/span><span>الحاضنات<\/span><span>المراكز الثقافية<\/span><span>دور الشباب<\/span><span>الأحياء الجامعية<\/span><span>الفنادق<\/span><span>المطارات<\/span>", "22": "<span>جلسات قصيرة<\/span><span>توافق<\/span><span>Library Brain<\/span><span>الدينار الأبيض<\/span><span>السمعة<\/span><span>أفضل 10<\/span><span>أوسمة<\/span><span>تقييم صادق<\/span><span>إرشاد عن قرب<\/span>", "23": "01 <b>/ المشكلة<\/b>", "24": "آلاف العقول اللامعة تجلس متجاورة ولا يكلّم بعضها بعضاً.", "25": "<b>—<\/b>انقطاع اجتماعي وفكري", "26": "<b>—<\/b>عزلة رقمية واستهلاك سلبي للمحتوى", "27": "<b>—<\/b>فرص قليلة لتثمين المهارات أثناء الدراسة", "28": "<b>—<\/b>مكتبات غير مستغلّة تجد صعوبة في جذب الروّاد", "29": "«عجيبٌ هذا الزمن: للبشرية وصولٌ غير محدود إلى المعلومة، ولا تزال تفتقر إلى أماكن ذكية تلتقي فيها العقول.»", "30": "المجتمعات", "31": "ذكاء جماعي أكبر", "32": "كيف نقوّي الفكر النقدي والذكاء الفردي والجماعي والازدهار؟ طموحٌ يخدم الهدف 17 من أهداف التنمية المستدامة للأمم المتحدة.", "33": "المكتبات", "34": "أماكن تجذب الناس", "35": "كيف نعيد ابتكارها لتستقبل جمهوراً أوسع وتصير ملتقى للتبادل واللقاء والتعلّم؟", "36": "الطلبة", "37": "تعلّمٌ وكسب", "38": "كيف نُثري تجربتهم في التعلّم وندعم استقلالهم المالي في آنٍ واحد؟", "39": "02 <b>/ الفكرة<\/b>", "40": "في Library Brain، كلّ شخص حاضر خليّة عصبية.", "41": "يصير المكان عقلاً جماعياً. تظهر المهارات والاحتياجات في الوقت الحقيقي، فيلتقي مَن يتقن موضوعاً بمَن يريد أن يتعلّمه. ولاحقاً ستعرضه شاشات تفاعلية داخل المكتبات.", "42": "<b>مَن هنا، الآن<\/b><span>الحاضرون في كلّ مكان.<\/span>", "43": "<b>مجموعات حسب المجال<\/b><span>علوم، صحة، آداب… بالألوان، وأنت في الوسط.<\/span>", "44": "<b>لمسة واحدة تكفي<\/b><span>مواضيعه، أوقات تفرّغه، والطاولة التي تجده عندها.<\/span>", "45": "<b>احجز 20 دقيقة هنا<\/b><span>بنقرة واحدة، ثم تلتقيان في المكان.<\/span>", "46": "مَن هنا اليوم؟", "47": "المكتبة المركزية · 128 شخصاً", "49": "<b>سارة ك.<\/b><span>علم البيانات · ذكاء اصطناعي<\/span><i>● متاحة<\/i>", "52": "<b>أمين ب.<\/b><span>رياضيات · خوارزميات<\/span><i>● متاح<\/i>", "55": "<b>ياسمين د.<\/b><span>تسويق رقمي<\/span><i>● متاحة<\/i>", "57": "احجز جلسة قصيرة", "58": "ملفات توضيحية غير حقيقية", "59": "03 <b>/ كيف يعمل<\/b>", "60": "اعرف مَن هنا. احجز. التقِ.", "61": "سؤال", "62": "أطرح سؤالاً أو فكرة.", "63": "مرشّحون", "64": "3 إلى 4 أشخاص أكفاء، حاضرون بالقرب مني.", "65": "حجز", "66": "20 دقيقة في مكان عام موثوق، بنقرة واحدة.", "67": "لقاء", "68": "نلتقي في المكان، عند الطاولة المحدّدة.", "69": "تقييم", "70": "آراء وسمعة ونقاط WD للطرفين.", "71": "<span><b>دفعة صغيرة لكسر الجليد.<\/b> يشرح التطبيق لماذا يستحقّ هذا الشخص اللقاء ويقترح أسئلة لبدء الحوار.<\/span><span class=\"pill\">Français<\/span><span class=\"pill\">العربية<\/span><span class=\"pill\">English<\/span>", "72": "04 <b>/ الدينار الأبيض<\/b>", "74": "للمعرفة المتبادَلة قيمة. والدينار الأبيض يقيسها.", "75": "كلّ تبادل يولّد دنانير بيضاء (WD) تُحسب بعدد اللقاءات وكثافتها والتقييمات المحصّلة. وهي تبني سمعتك ومكانك بين أفضل 10 وأوسمتك.", "76": "<b>اكسب<\/b><span>بمشاركة معرفتك.<\/span>", "77": "<b>أنفق<\/b><span>على خدمات وامتيازات.<\/span>", "78": "<b>استثمر<\/b><span>في مستقبلك ومجتمعك.<\/span>", "80": "الطاقة = المال × الزمن²  ·  النقطة المثلى للتعلّم", "81": "<b>الطاقة.<\/b> الشغف والرغبة في التعلّم ونقل المعرفة.", "82": "<b>الزمن.<\/b> فترات قصيرة ومرنة تتكيّف مع يوم كلّ شخص.", "83": "<b>المال.<\/b> تثمين عادل للمعارف والمهارات.", "84": "05 <b>/ لمن<\/b>", "85": "لكلّ من يريد أن يتعلّم ويشارك.", "86": "الطلبة", "87": "الخبراء والمرشدون", "88": "المكتبات والفضاءات", "89": "السيّاح والجالية", "91": "افهم بسرعة", "92": "شخص كفء على بُعد أمتار، بدل ساعة من البحث.", "94": "راجع مع غيرك", "95": "اعثر على من يدرسون الموضوع نفسه، في اللحظة نفسها.", "97": "دخل إضافي", "98": "ثمِّن ما تعرفه دون أن تغادر مكان دراستك.", "100": "سمعة", "101": "آراء وأوسمة وترتيب تحكي ما تقدّمه.", "103": "انقل خبرتك", "104": "شارك خبرتك الميدانية مع من يحتاج إليها.", "106": "اكسب حضوراً", "107": "عرّف بنفسك لدى المجتمعات المحلية والمواهب الشابة.", "109": "ابنِ سمعة", "110": "تقييمات صادقة بعد كلّ لقاء.", "112": "صِل بين عالمين", "113": "اربط الوسط الأكاديمي بالعالم الاقتصادي.", "115": "اجذب الشباب", "116": "سبب جديد للمجيء، غير الإعارة والصمت.", "118": "أحيِ المكان", "119": "تبادلات ظاهرة، فضاء حيّ، وصورة عصرية.", "121": "أثبت أثرك", "122": "بيانات استخدام مجهولة الهوية للتسيير وإعداد التقارير.", "124": "وفي أماكن أخرى", "125": "مقاهٍ، جامعات، فضاءات عمل مشترك، حاضنات، مراكز ثقافية.", "127": "اكتشف بطريقة أخرى", "128": "ادخل ثقافةً عبر الحوار مع من يدرسونها.", "130": "التقِ بالمواهب", "131": "حاور طلبة البلد ومهنييه الشباب.", "133": "مدّ يد العون", "134": "قدّم 20 دقيقة من خبرتك خلال إقامتك.", "136": "حافظ على الصلة", "137": "علاقات تستمر بعد الرحلة.", "138": "مثلاً: في الجزائر العاصمة، طالب يحجز جلسة مع باحث دكتوراه في الذكاء الاصطناعي. في وهران، سائح يلتقي طالب تاريخ. في قسنطينة، رائدة أعمال شابة تحاور مهندساً في الطاقات المتجددة.", "139": "06 <b>/ ما يميّزنا<\/b>", "140": "بين شبكات التواصل والتعلّم الإلكتروني، فئة جديدة.", "141": "<b>التعلّم الإلكتروني<\/b>دروس على الإنترنت، دعم عن بُعد", "142": "<b>lovLYBrain<\/b><span style=\"color:var(--ink)\">نتعلّم معاً، وجهاً لوجه<\/span>", "143": "<b>شبكات التواصل<\/b>منشورات ومراسلات", "144": "<b>لقاءات وفعاليات<\/b>خرجات وتجمّعات", "145": "<span>افتراضي →<\/span><span>↑ تعلّم · تواصل ↓<\/span><span>← واقعي<\/span>", "146": "<b>لقاءات حقيقية<\/b><span>يجري التبادل حضورياً، في مكان عام.<\/span>", "147": "<b>Library Brain<\/b><span>رؤية التفاعلات الإنسانية في المكان وتحفيزها.<\/span>", "148": "<b>اقتصاد المعرفة<\/b><span>الدينار الأبيض يثمّن ما تنقله.<\/span>", "149": "<b>ربح الوقت<\/b><span>الشخص المناسب، بالقرب منك، في الحال.<\/span>", "150": "<b>الجودة قبل الكمّ<\/b><span>أثر اللقاء أهمّ من حجم المحتوى المستهلَك.<\/span>", "151": "<b>مكتبات حيّة<\/b><span>جمهور جديد وصورة عصرية.<\/span>", "152": "في 50 ثانية: أين يقع lovLYBrain بين LinkedIn وFacebook وInstagram ومنصّات التعارف. التعليق بالإنجليزية، مع موسيقى.", "190": "07 <b>/ الشركاء<\/b>", "191": "يحلّ lovLYBrain حيث يأتي الناس أصلاً ليتعلّموا.", "192": "المكتبات أولاً، ثم كلّ الأماكن التي تشجّع على اللقاء. هل تشرف على أحد هذه الفضاءات؟ لنتحدّث.", "193": "فضاءات", "194": "المكتبات", "195": "مكتبات وطنية وبلدية وجامعية: منها ينطلق المشروع.", "196": "معرفة", "197": "الجامعات والمدارس", "198": "أحياء جامعية ومكتبات جامعية ومجتمعات طلابية.", "199": "منظومة", "200": "الحاضنات وفضاءات العمل المشترك", "201": "فضاءات تتقاطع فيها المهارات أصلاً.", "202": "ثقافة", "203": "المراكز الثقافية والمقاهي", "204": "دور الشباب والمقاهي وفضاءات الحيّ.", "213": "لنجمع العقول.", "214": "جرّب النموذج، أو راسلنا لاستضافة lovLYBrain في فضائك.", "215": "جرّب النموذج ←", "217": "<i>♥<\/i> حبّ المعرفة والمشاركة + لقاء العقول النيّرة = <span class=\"logo\">lov<span class=\"l\">L<\/span><span class=\"y\">Y<\/span><span class=\"b\">B<\/span>rain<\/span>", "218": "نحوّل المكتبات إلى ملتقيات للذكاء الجماعي واللقاءات الإنسانية الحقيقية.", "219": "المشروع", "220": "المشكلة", "221": "Library Brain", "222": "كيف يعمل", "223": "الدينار الأبيض", "224": "شارك", "225": "لمن", "228": "الفضاءات الشريكة", "229": "اتصل بنا", "231": "حساب المؤسّس على LinkedIn", "233": "<span>© <span id=\"yr\">2026<\/span> lovLYBrain · د. رضا شوقي عڤون<\/span><span>LYB = Library (المكتبة). حرف Y ونقطتاه: شخصان في حوار.<\/span>", "300": "08 <b>/ الحكاية<\/b>", "301": "بدأ كلّ شيء بفضول طالب دكتوراه.", "302": "د. رضا شوقي عڤون", "303": "مؤسّس lovLYBrain", "304": "الفضول", "305": "في سنوات الدكتوراه، طرح رضا شوقي عڤون على نفسه سؤالاً فضولياً: ماذا لو أمكن تصوير المكتبة بالأشعة المقطعية كما يُصوَّر الدماغ، فنرى في الوقت الحقيقي ما تدرسه كلّ تلك العقول؟", "306": "الصورة", "307": "لم تفارقه الصورة: دماغ مضيء واحد مكوَّن من مئات الأدمغة، ولكلّ موضوع فيه لونه. إنه Library Brain.", "308": "الفكرة", "309": "ثم جاءت الفكرة التالية: إذا أمكن أن نرى مَن يدرس ماذا، أمكن أيضاً أن نصل بين هؤلاء: مَن يسعى إلى الفهم ومَن يعرف، وبينهما بضع طاولات. من هنا وُلد lovLYBrain.", "310": "الحكاية", "311": "الحكاية", "320": "النموذج الأولي <b>/ بالصور<\/b>", "321": "متاح على الإنترنت، وجاهز للاستعمال.", "322": "Library Brain في النموذج الأولي: الحاضرون حسب المكان والمجال.", "323": "أعضاء موثَّقون حاضرون", "324": "لقاء حضوري محجوز", "325": "مكافأة مشتركة بنقاط WD", "326": "لقطات من النموذج الأولي، بملفات توضيحية غير حقيقية.", "327": "رسم توضيحي: Library Brain فوق مكتبة.", "330": "الفيلم <b>/ 27 ثانية<\/b>", "331": "لقاء واحد في المكتبة، في أقلّ من ثلاثين ثانية.", "332": "فيلم متحرّك قصير بتعليق صوتي بالإنجليزية: قارئان في المكتبة نفسها، موضوع واحد، عشرون دقيقة على الطاولة نفسها، ودنانير بيضاء للطرفين. شغّل الصوت لسماعه.", "333": "الفيلم <b>/ الزائرة<\/b>", "334": "زائرةٌ وجدت دليلاً، وطالبٌ وجد مستقبلاً.", "335": "إيما تزور الجزائر العاصمة. في lovLYBrain ترى طالباً يدرس تاريخ المدينة حاضراً في المكتبة الوطنية، فتحجز معه عشرين دقيقة ويلتقيان. بعد سنة، تساعده في الحصول على تربّص في بلدها. التعليق بالإنجليزية، مع موسيقى.", "340": "التعليق الصوتي في الأفلام: أصوات اصطناعية. الفيلم الأول: LibriTTS (ترخيص CC BY 4.0). الفيلمان الآخران: Kokoro (ترخيص Apache 2.0)، مع موسيقى أصلية.", "350": "دكتور في إدارة الأعمال ومهندس التكوين، يملك رضا شوقي عڤون أكثر من عشرين سنة من الخبرة الدولية. وهو أيضاً مؤلّف رواية «الذاكرة الكوانطية»: الدينار الأبيض لدى lovLYBrain يستعيد العملة البيضاء المستعملة في الرواية. أسّس lovLYBrain لتعود المكتبات أماكن تلتقي فيها العقول.", "351": "ملفّه على LinkedIn", "352": "الرواية على أمازون", "360": "الدينار الأبيض آتٍ من رواية: إنه يستعيد العملة البيضاء المستعملة في <a class=\"lnk\" href=\"https://www.amazon.com/dp/B0H8KD1CNM\" target=\"_blank\" rel=\"noopener\">«الذاكرة الكوانطية»<\/a> لرضا شوقي عڤون."}};
+  var TR={"en": {"400": "Intro", "404": "The story", "405": "The place", "406": "The people", "407": "The meeting", "411": "In the library, and wherever people already come to learn: the place becomes a collective brain.", "413": "Thousands of brilliant minds sit side by side and never speak. They are the heart of lovLYBrain.", "415": "See who is here, book twenty minutes, meet on the spot.", "417": "The story behind the idea, and the person who carries it.", "440": "The library becomes a brain: the place, the app, the partner venues.", "441": "The people who sit side by side without speaking, and what each one gains.", "442": "Twenty minutes in person: the steps, the films, the White Dinar.", "443": "A doctoral student's curiosity that became a project.", "450": "The prototype in pictures", "451": "What sets us apart", "452": "The steps", "453": "The films", "0": "Menu", "1": "The problem", "2": "Library Brain", "3": "How it works", "4": "White Dinar", "5": "Who it's for", "7": "Partners", "8": "Try the prototype", "9": "<i>●<\/i> Prototype online · Algeria &amp; France", "10": "The library becomes a collective <em>brain<\/em>.", "12": "lovLYBrain shows who is around you and what each person knows, then lets you book 20 minutes of conversation in person, at the next table.", "13": "Try the prototype →", "14": "Host lovLYBrain at your venue", "15": "<span style=\"--c:#2f7df6\">Science &amp; AI<\/span><span style=\"--c:#ff2b3d\">Health<\/span><span style=\"--c:#2fd058\">Humanities &amp; society<\/span><span style=\"--c:#fff\">You<\/span>", "16": "Demonstration view, fictional data", "17": "<b>20<small>min<\/small><\/b><span>the length of a micro-session<\/span>", "18": "<b>100<small>%<\/small><\/b><span>in person, in a verified public place<\/span>", "19": "<b>3<\/b><span>languages: French, Arabic, English<\/span>", "20": "<b>1<\/b><span>click to book a meeting<\/span>", "21": "<span>Libraries<\/span><span>Universities<\/span><span>Cafés<\/span><span>Coworking spaces<\/span><span>Incubators<\/span><span>Cultural centres<\/span><span>Youth centres<\/span><span>Campuses<\/span><span>Hotels<\/span><span>Airports<\/span>", "22": "<span>Micro-sessions<\/span><span>Matching<\/span><span>Library Brain<\/span><span>White Dinar<\/span><span>Reputation<\/span><span>Top 10<\/span><span>Badges<\/span><span>Honest feedback<\/span><span>Local mentoring<\/span>", "23": "01 <b>/ The problem<\/b>", "24": "Thousands of brilliant minds sit side by side and never speak.", "25": "<b>—<\/b>Social and intellectual disconnection", "26": "<b>—<\/b>Digital isolation and passive content consumption", "27": "<b>—<\/b>Few chances to earn from your skills while studying", "28": "<b>—<\/b>Under-used libraries that struggle to attract people", "29": "“A curious age: humanity has unlimited access to information, yet still lacks intelligent places where minds can meet.”", "30": "Societies", "31": "More collective intelligence", "32": "How can we strengthen critical thinking, individual and collective intelligence, and prosperity? An ambition that serves UN Sustainable Development Goal 17.", "33": "Libraries", "34": "Places that draw people in", "35": "How can they be reinvented to welcome a wider public and become hubs for exchange, meeting and learning?", "36": "Students", "37": "Learn and earn", "38": "How can we enrich their learning experience while supporting their financial independence?", "39": "01 <b>/ The concept<\/b>", "40": "The Library Brain: every person present is a neuron.", "41": "The place becomes a collective brain. Skills and needs are visible in real time, so that someone who has mastered a subject meets someone who wants to learn it. In time, interactive screens will display it inside libraries.", "42": "<b>Who is here, right now<\/b><span>The people present, place by place.<\/span>", "43": "<b>Grouped by field<\/b><span>Science, health, humanities… in colour, with you at the centre.<\/span>", "44": "<b>One tap is enough<\/b><span>Their topics, their availability, the table where to find them.<\/span>", "45": "<b>Book 20 min here<\/b><span>In one click, then you meet on the spot.<\/span>", "46": "Who is here today?", "47": "Central library · 128 people", "49": "<b>Sarah K.<\/b><span>Data science · AI<\/span><i>● Available<\/i>", "52": "<b>Amine B.<\/b><span>Mathematics · Algorithms<\/span><i>● Available<\/i>", "55": "<b>Yasmine D.<\/b><span>Digital marketing<\/span><i>● Available<\/i>", "57": "Book a micro-session", "58": "Fictional demo profiles", "59": "01 <b>/ How it works<\/b>", "60": "See who is here. Book. Meet.", "61": "Question", "62": "I ask a question or put forward an idea.", "63": "Candidates", "64": "3 to 4 knowledgeable people, present near me.", "65": "Booking", "66": "20 minutes in a verified public place, in one click.", "67": "Meeting", "68": "We meet on the spot, at the table shown.", "69": "Feedback", "70": "Reviews, reputation and WD points for both.", "71": "<span><b>A nudge to break the ice.<\/b> The app explains why this person is worth meeting and suggests questions to get started.<\/span><span class=\"pill\">Français<\/span><span class=\"pill\">العربية<\/span><span class=\"pill\">English<\/span>", "72": "02 <b>/ White Dinar<\/b>", "74": "Shared knowledge has value. The WD measures it.", "75": "Every exchange generates White Dinars, calculated from the number of meetings, their intensity and the reviews received. They build your reputation, your place in the Top 10 and your badges.", "76": "<b>Earn<\/b><span>by sharing what you know.<\/span>", "77": "<b>Spend<\/b><span>on services and privileges.<\/span>", "78": "<b>Invest<\/b><span>in your future and your community.<\/span>", "80": "ENERGY = MONEY × TIME²  ·  the learning sweet spot", "81": "<b>Energy.<\/b> The passion and drive to learn and to pass knowledge on.", "82": "<b>Time.<\/b> Short, flexible slots that fit into anyone's day.", "83": "<b>Money.<\/b> Fair recognition of knowledge and skills.", "84": "02 <b>/ Who it's for<\/b>", "85": "For everyone who wants to learn and share.", "86": "Students", "87": "Experts &amp; mentors", "88": "Libraries &amp; venues", "89": "Tourists &amp; diaspora", "91": "Understand fast", "92": "A knowledgeable person a few metres away, instead of an hour of searching.", "94": "Revise together", "95": "Find those working on the same subject, at the same moment.", "97": "Extra income", "98": "Earn from what you know without leaving your place of study.", "100": "A reputation", "101": "Reviews, badges and rankings that show what you bring.", "103": "Pass it on", "104": "Share hands-on experience with those who need it.", "106": "Gain visibility", "107": "Become known to local communities and young talent.", "109": "Build a reputation", "110": "Honest reviews after every meeting.", "112": "Bridge two worlds", "113": "Connect academia with the world of business.", "115": "Attract young people", "116": "A new reason to come, beyond borrowing books and silence.", "118": "Bring the place to life", "119": "Visible exchanges, a lively space, a modern image.", "121": "Prove your impact", "122": "Anonymised usage data to steer and to report.", "124": "Elsewhere too", "125": "Cafés, universities, coworking spaces, incubators, cultural centres.", "127": "Discover differently", "128": "Enter a culture by talking with those who study it.", "130": "Meet talent", "131": "Talk with the country's students and young professionals.", "133": "Lend a hand", "134": "Give 20 minutes of your expertise during a stay.", "136": "Stay in touch", "137": "Connections that continue after the trip.", "138": "For example: in Algiers, a student books a session with a PhD candidate in AI. In Oran, a tourist meets a history student. In Constantine, a young entrepreneur talks with a renewable-energy engineer.", "139": "03 <b>/ What sets us apart<\/b>", "140": "Between social networks and e-learning, a new category.", "141": "<b>E-learning<\/b>Online courses, remote tutoring", "142": "<b>lovLYBrain<\/b><span style=\"color:var(--ink)\">Learning together, in person<\/span>", "143": "<b>Social networks<\/b>Feeds, messaging", "144": "<b>Meetups &amp; events<\/b>Outings, gatherings", "145": "<span>← Virtual<\/span><span>↑ Learning · Socialising ↓<\/span><span>Real →<\/span>", "146": "<b>Real meetings<\/b><span>The exchange happens face to face, in a public place.<\/span>", "147": "<b>Library Brain<\/b><span>See and stimulate the human interactions of the place.<\/span>", "148": "<b>Knowledge economy<\/b><span>The WD rewards what you pass on.<\/span>", "149": "<b>Time saved<\/b><span>The right person, nearby, right away.<\/span>", "150": "<b>Quality over quantity<\/b><span>The impact of an exchange matters more than the content consumed.<\/span>", "151": "<b>Living libraries<\/b><span>New audiences and a modern image.<\/span>", "152": "In 50 seconds: where lovLYBrain stands among LinkedIn, Facebook, Instagram and dating platforms. Narration in English, with music.", "190": "02 <b>/ Partners<\/b>", "191": "lovLYBrain sets up wherever people already come to learn.", "192": "Libraries first, then every place that encourages people to meet. Do you run one of these spaces? Let's talk.", "193": "Venues", "194": "Libraries", "195": "National, municipal and university libraries: where the project begins.", "196": "Knowledge", "197": "Universities &amp; schools", "198": "Campuses, university libraries and student communities.", "199": "Ecosystem", "200": "Incubators &amp; coworking spaces", "201": "Spaces where skills already cross paths.", "202": "Culture", "203": "Cultural centres &amp; cafés", "204": "Youth centres, cafés and neighbourhood meeting places.", "213": "Let's bring minds together.", "214": "Try the prototype, or write to us to host lovLYBrain at your venue.", "215": "Try the prototype →", "217": "<i>♥<\/i> Love of knowledge and sharing + bright minds meeting = <span class=\"logo\">lov<span class=\"l\">L<\/span><span class=\"y\">Y<\/span><span class=\"b\">B<\/span>rain<\/span>", "218": "Turning libraries into hubs of collective intelligence and real human encounters.", "219": "The project", "220": "The problem", "221": "Library Brain", "222": "How it works", "223": "White Dinar", "224": "Take part", "225": "Who it's for", "228": "Partner venues", "229": "Contact", "231": "Founder's LinkedIn", "233": "<span>© <span id=\"yr\">2026<\/span> lovLYBrain · Dr. Redha Chawki Aggoun<\/span><span>LYB = Library. The Y and its two dots: two people in dialogue.<\/span>", "300": "01 <b>/ The story<\/b>", "301": "It all began with a doctoral student's curiosity.", "302": "Dr. Redha Chawki Aggoun", "303": "Founder of lovLYBrain", "304": "The curiosity", "305": "During his doctorate, Redha Chawki Aggoun asked himself a curious question: what if you could scan a library the way you scan a brain, and see in real time what all those minds are studying?", "306": "The image", "307": "The picture stayed with him: one luminous brain made of hundreds of brains, where every subject has its own colour. The Library Brain.", "308": "The idea", "309": "Then came the next thought. If you can see who is studying what, you can also connect those people: the one trying to understand and the one who knows, sitting a few tables apart. lovLYBrain was born there.", "310": "The story", "311": "The story", "320": "The prototype <b>/ in pictures<\/b>", "321": "Already online, already usable.", "322": "The prototype's Library Brain: the people present, by place and by field.", "323": "Verified members present", "324": "In-person meeting booked", "325": "Reward shared in WD", "326": "Screenshots of the prototype, with fictional demo profiles.", "327": "Illustration: the Library Brain above a library.", "330": "The film <b>/ 27 seconds<\/b>", "331": "One meeting in the library, in under thirty seconds.", "332": "An animated short with narration in English: two readers in the same library, the same subject, twenty minutes at the same table, and White Dinars for both. Turn the sound on to hear it.", "333": "The film <b>/ the visitor<\/b>", "334": "A visitor found a guide. A student found a future.", "335": "Emma is visiting Algiers. In lovLYBrain she sees that a student of the city's history is at the National Library, books twenty minutes with him, and they meet. A year later, she helps him get an internship in her country. Narration in English, with music.", "340": "Film narration: synthetic voices. First film: LibriTTS (CC BY 4.0). Other films: Kokoro (Apache 2.0), original music.", "350": "A Doctor of Business Administration and an engineer by training, Redha Chawki Aggoun has more than twenty years of international experience. He is also the author of the novel <i>The Kantic Memory<\/i>: lovLYBrain's White Dinar takes up the white currency used in the novel. He founded lovLYBrain so that libraries become places where minds meet again.", "351": "View his LinkedIn profile", "352": "The novel on Amazon", "360": "The White Dinar comes from a novel: it takes up the white currency used in <a class=\"lnk\" href=\"https://www.amazon.com/dp/B0H8KD1CNM\" target=\"_blank\" rel=\"noopener\"><i>The Kantic Memory<\/i><\/a>, by Redha Chawki Aggoun."}, "ar": {"400": "البداية", "404": "الحكاية", "405": "المكان", "406": "الناس", "407": "اللقاء", "411": "في المكتبة، وحيثما يأتي الناس أصلاً ليتعلّموا: يصير المكان عقلاً جماعياً.", "413": "آلاف العقول اللامعة تجلس متجاورة ولا يكلّم بعضها بعضاً. هي قلب lovLYBrain.", "415": "اعرف مَن هنا، احجز عشرين دقيقة، والتقِ في المكان.", "417": "الحكاية وراء الفكرة، ومَن يحملها.", "440": "المكتبة تصير عقلاً: المكان والتطبيق والفضاءات الشريكة.", "441": "مَن يتجاورون دون أن يتكلّموا، وما يكسبه كلّ واحد.", "442": "عشرون دقيقة وجهاً لوجه: الخطوات والأفلام والدينار الأبيض.", "443": "فضول طالب دكتوراه صار مشروعاً.", "450": "النموذج بالصور", "451": "ما يميّزنا", "452": "الخطوات", "453": "الأفلام", "0": "القائمة", "1": "المشكلة", "2": "Library Brain", "3": "كيف يعمل", "4": "الدينار الأبيض", "5": "لمن", "7": "الشركاء", "8": "جرّب النموذج", "9": "<i>●<\/i> النموذج الأولي متاح · الجزائر وفرنسا", "10": "المكتبة تصير <em>عقلاً<\/em> جماعياً.", "12": "يُريك lovLYBrain مَن حولك وما يعرفه كلّ واحد منهم، ويتيح لك حجز 20 دقيقة من الحوار وجهاً لوجه، على الطاولة المجاورة.", "13": "جرّب النموذج ←", "14": "استضف lovLYBrain في فضائك", "15": "<span style=\"--c:#2f7df6\">العلوم والذكاء الاصطناعي<\/span><span style=\"--c:#ff2b3d\">الصحة<\/span><span style=\"--c:#2fd058\">الآداب والمجتمع<\/span><span style=\"--c:#fff\">أنت<\/span>", "16": "عرض توضيحي ببيانات غير حقيقية", "17": "<b>20<small>د<\/small><\/b><span>مدّة الجلسة القصيرة<\/span>", "18": "<b>100<small>%<\/small><\/b><span>لقاء حضوري في مكان عام موثوق<\/span>", "19": "<b>3<\/b><span>لغات: العربية والفرنسية والإنجليزية<\/span>", "20": "<b>1<\/b><span>نقرة واحدة لحجز لقاء<\/span>", "21": "<span>المكتبات<\/span><span>الجامعات<\/span><span>المقاهي<\/span><span>فضاءات العمل المشترك<\/span><span>الحاضنات<\/span><span>المراكز الثقافية<\/span><span>دور الشباب<\/span><span>الأحياء الجامعية<\/span><span>الفنادق<\/span><span>المطارات<\/span>", "22": "<span>جلسات قصيرة<\/span><span>توافق<\/span><span>Library Brain<\/span><span>الدينار الأبيض<\/span><span>السمعة<\/span><span>أفضل 10<\/span><span>أوسمة<\/span><span>تقييم صادق<\/span><span>إرشاد عن قرب<\/span>", "23": "01 <b>/ المشكلة<\/b>", "24": "آلاف العقول اللامعة تجلس متجاورة ولا يكلّم بعضها بعضاً.", "25": "<b>—<\/b>انقطاع اجتماعي وفكري", "26": "<b>—<\/b>عزلة رقمية واستهلاك سلبي للمحتوى", "27": "<b>—<\/b>فرص قليلة لتثمين المهارات أثناء الدراسة", "28": "<b>—<\/b>مكتبات غير مستغلّة تجد صعوبة في جذب الروّاد", "29": "«عجيبٌ هذا الزمن: للبشرية وصولٌ غير محدود إلى المعلومة، ولا تزال تفتقر إلى أماكن ذكية تلتقي فيها العقول.»", "30": "المجتمعات", "31": "ذكاء جماعي أكبر", "32": "كيف نقوّي الفكر النقدي والذكاء الفردي والجماعي والازدهار؟ طموحٌ يخدم الهدف 17 من أهداف التنمية المستدامة للأمم المتحدة.", "33": "المكتبات", "34": "أماكن تجذب الناس", "35": "كيف نعيد ابتكارها لتستقبل جمهوراً أوسع وتصير ملتقى للتبادل واللقاء والتعلّم؟", "36": "الطلبة", "37": "تعلّمٌ وكسب", "38": "كيف نُثري تجربتهم في التعلّم وندعم استقلالهم المالي في آنٍ واحد؟", "39": "01 <b>/ الفكرة<\/b>", "40": "في Library Brain، كلّ شخص حاضر خليّة عصبية.", "41": "يصير المكان عقلاً جماعياً. تظهر المهارات والاحتياجات في الوقت الحقيقي، فيلتقي مَن يتقن موضوعاً بمَن يريد أن يتعلّمه. ولاحقاً ستعرضه شاشات تفاعلية داخل المكتبات.", "42": "<b>مَن هنا، الآن<\/b><span>الحاضرون في كلّ مكان.<\/span>", "43": "<b>مجموعات حسب المجال<\/b><span>علوم، صحة، آداب… بالألوان، وأنت في الوسط.<\/span>", "44": "<b>لمسة واحدة تكفي<\/b><span>مواضيعه، أوقات تفرّغه، والطاولة التي تجده عندها.<\/span>", "45": "<b>احجز 20 دقيقة هنا<\/b><span>بنقرة واحدة، ثم تلتقيان في المكان.<\/span>", "46": "مَن هنا اليوم؟", "47": "المكتبة المركزية · 128 شخصاً", "49": "<b>سارة ك.<\/b><span>علم البيانات · ذكاء اصطناعي<\/span><i>● متاحة<\/i>", "52": "<b>أمين ب.<\/b><span>رياضيات · خوارزميات<\/span><i>● متاح<\/i>", "55": "<b>ياسمين د.<\/b><span>تسويق رقمي<\/span><i>● متاحة<\/i>", "57": "احجز جلسة قصيرة", "58": "ملفات توضيحية غير حقيقية", "59": "01 <b>/ كيف يعمل<\/b>", "60": "اعرف مَن هنا. احجز. التقِ.", "61": "سؤال", "62": "أطرح سؤالاً أو فكرة.", "63": "مرشّحون", "64": "3 إلى 4 أشخاص أكفاء، حاضرون بالقرب مني.", "65": "حجز", "66": "20 دقيقة في مكان عام موثوق، بنقرة واحدة.", "67": "لقاء", "68": "نلتقي في المكان، عند الطاولة المحدّدة.", "69": "تقييم", "70": "آراء وسمعة ونقاط WD للطرفين.", "71": "<span><b>دفعة صغيرة لكسر الجليد.<\/b> يشرح التطبيق لماذا يستحقّ هذا الشخص اللقاء ويقترح أسئلة لبدء الحوار.<\/span><span class=\"pill\">Français<\/span><span class=\"pill\">العربية<\/span><span class=\"pill\">English<\/span>", "72": "02 <b>/ الدينار الأبيض<\/b>", "74": "للمعرفة المتبادَلة قيمة. والدينار الأبيض يقيسها.", "75": "كلّ تبادل يولّد دنانير بيضاء (WD) تُحسب بعدد اللقاءات وكثافتها والتقييمات المحصّلة. وهي تبني سمعتك ومكانك بين أفضل 10 وأوسمتك.", "76": "<b>اكسب<\/b><span>بمشاركة معرفتك.<\/span>", "77": "<b>أنفق<\/b><span>على خدمات وامتيازات.<\/span>", "78": "<b>استثمر<\/b><span>في مستقبلك ومجتمعك.<\/span>", "80": "الطاقة = المال × الزمن²  ·  النقطة المثلى للتعلّم", "81": "<b>الطاقة.<\/b> الشغف والرغبة في التعلّم ونقل المعرفة.", "82": "<b>الزمن.<\/b> فترات قصيرة ومرنة تتكيّف مع يوم كلّ شخص.", "83": "<b>المال.<\/b> تثمين عادل للمعارف والمهارات.", "84": "02 <b>/ لمن<\/b>", "85": "لكلّ من يريد أن يتعلّم ويشارك.", "86": "الطلبة", "87": "الخبراء والمرشدون", "88": "المكتبات والفضاءات", "89": "السيّاح والجالية", "91": "افهم بسرعة", "92": "شخص كفء على بُعد أمتار، بدل ساعة من البحث.", "94": "راجع مع غيرك", "95": "اعثر على من يدرسون الموضوع نفسه، في اللحظة نفسها.", "97": "دخل إضافي", "98": "ثمِّن ما تعرفه دون أن تغادر مكان دراستك.", "100": "سمعة", "101": "آراء وأوسمة وترتيب تحكي ما تقدّمه.", "103": "انقل خبرتك", "104": "شارك خبرتك الميدانية مع من يحتاج إليها.", "106": "اكسب حضوراً", "107": "عرّف بنفسك لدى المجتمعات المحلية والمواهب الشابة.", "109": "ابنِ سمعة", "110": "تقييمات صادقة بعد كلّ لقاء.", "112": "صِل بين عالمين", "113": "اربط الوسط الأكاديمي بالعالم الاقتصادي.", "115": "اجذب الشباب", "116": "سبب جديد للمجيء، غير الإعارة والصمت.", "118": "أحيِ المكان", "119": "تبادلات ظاهرة، فضاء حيّ، وصورة عصرية.", "121": "أثبت أثرك", "122": "بيانات استخدام مجهولة الهوية للتسيير وإعداد التقارير.", "124": "وفي أماكن أخرى", "125": "مقاهٍ، جامعات، فضاءات عمل مشترك، حاضنات، مراكز ثقافية.", "127": "اكتشف بطريقة أخرى", "128": "ادخل ثقافةً عبر الحوار مع من يدرسونها.", "130": "التقِ بالمواهب", "131": "حاور طلبة البلد ومهنييه الشباب.", "133": "مدّ يد العون", "134": "قدّم 20 دقيقة من خبرتك خلال إقامتك.", "136": "حافظ على الصلة", "137": "علاقات تستمر بعد الرحلة.", "138": "مثلاً: في الجزائر العاصمة، طالب يحجز جلسة مع باحث دكتوراه في الذكاء الاصطناعي. في وهران، سائح يلتقي طالب تاريخ. في قسنطينة، رائدة أعمال شابة تحاور مهندساً في الطاقات المتجددة.", "139": "03 <b>/ ما يميّزنا<\/b>", "140": "بين شبكات التواصل والتعلّم الإلكتروني، فئة جديدة.", "141": "<b>التعلّم الإلكتروني<\/b>دروس على الإنترنت، دعم عن بُعد", "142": "<b>lovLYBrain<\/b><span style=\"color:var(--ink)\">نتعلّم معاً، وجهاً لوجه<\/span>", "143": "<b>شبكات التواصل<\/b>منشورات ومراسلات", "144": "<b>لقاءات وفعاليات<\/b>خرجات وتجمّعات", "145": "<span>افتراضي →<\/span><span>↑ تعلّم · تواصل ↓<\/span><span>← واقعي<\/span>", "146": "<b>لقاءات حقيقية<\/b><span>يجري التبادل حضورياً، في مكان عام.<\/span>", "147": "<b>Library Brain<\/b><span>رؤية التفاعلات الإنسانية في المكان وتحفيزها.<\/span>", "148": "<b>اقتصاد المعرفة<\/b><span>الدينار الأبيض يثمّن ما تنقله.<\/span>", "149": "<b>ربح الوقت<\/b><span>الشخص المناسب، بالقرب منك، في الحال.<\/span>", "150": "<b>الجودة قبل الكمّ<\/b><span>أثر اللقاء أهمّ من حجم المحتوى المستهلَك.<\/span>", "151": "<b>مكتبات حيّة<\/b><span>جمهور جديد وصورة عصرية.<\/span>", "152": "في 50 ثانية: أين يقع lovLYBrain بين LinkedIn وFacebook وInstagram ومنصّات التعارف. التعليق بالإنجليزية، مع موسيقى.", "190": "02 <b>/ الشركاء<\/b>", "191": "يحلّ lovLYBrain حيث يأتي الناس أصلاً ليتعلّموا.", "192": "المكتبات أولاً، ثم كلّ الأماكن التي تشجّع على اللقاء. هل تشرف على أحد هذه الفضاءات؟ لنتحدّث.", "193": "فضاءات", "194": "المكتبات", "195": "مكتبات وطنية وبلدية وجامعية: منها ينطلق المشروع.", "196": "معرفة", "197": "الجامعات والمدارس", "198": "أحياء جامعية ومكتبات جامعية ومجتمعات طلابية.", "199": "منظومة", "200": "الحاضنات وفضاءات العمل المشترك", "201": "فضاءات تتقاطع فيها المهارات أصلاً.", "202": "ثقافة", "203": "المراكز الثقافية والمقاهي", "204": "دور الشباب والمقاهي وفضاءات الحيّ.", "213": "لنجمع العقول.", "214": "جرّب النموذج، أو راسلنا لاستضافة lovLYBrain في فضائك.", "215": "جرّب النموذج ←", "217": "<i>♥<\/i> حبّ المعرفة والمشاركة + لقاء العقول النيّرة = <span class=\"logo\">lov<span class=\"l\">L<\/span><span class=\"y\">Y<\/span><span class=\"b\">B<\/span>rain<\/span>", "218": "نحوّل المكتبات إلى ملتقيات للذكاء الجماعي واللقاءات الإنسانية الحقيقية.", "219": "المشروع", "220": "المشكلة", "221": "Library Brain", "222": "كيف يعمل", "223": "الدينار الأبيض", "224": "شارك", "225": "لمن", "228": "الفضاءات الشريكة", "229": "اتصل بنا", "231": "حساب المؤسّس على LinkedIn", "233": "<span>© <span id=\"yr\">2026<\/span> lovLYBrain · د. رضا شوقي عڤون<\/span><span>LYB = Library (المكتبة). حرف Y ونقطتاه: شخصان في حوار.<\/span>", "300": "01 <b>/ الحكاية<\/b>", "301": "بدأ كلّ شيء بفضول طالب دكتوراه.", "302": "د. رضا شوقي عڤون", "303": "مؤسّس lovLYBrain", "304": "الفضول", "305": "في سنوات الدكتوراه، طرح رضا شوقي عڤون على نفسه سؤالاً فضولياً: ماذا لو أمكن تصوير المكتبة بالأشعة المقطعية كما يُصوَّر الدماغ، فنرى في الوقت الحقيقي ما تدرسه كلّ تلك العقول؟", "306": "الصورة", "307": "لم تفارقه الصورة: دماغ مضيء واحد مكوَّن من مئات الأدمغة، ولكلّ موضوع فيه لونه. إنه Library Brain.", "308": "الفكرة", "309": "ثم جاءت الفكرة التالية: إذا أمكن أن نرى مَن يدرس ماذا، أمكن أيضاً أن نصل بين هؤلاء: مَن يسعى إلى الفهم ومَن يعرف، وبينهما بضع طاولات. من هنا وُلد lovLYBrain.", "310": "الحكاية", "311": "الحكاية", "320": "النموذج الأولي <b>/ بالصور<\/b>", "321": "متاح على الإنترنت، وجاهز للاستعمال.", "322": "Library Brain في النموذج الأولي: الحاضرون حسب المكان والمجال.", "323": "أعضاء موثَّقون حاضرون", "324": "لقاء حضوري محجوز", "325": "مكافأة مشتركة بنقاط WD", "326": "لقطات من النموذج الأولي، بملفات توضيحية غير حقيقية.", "327": "رسم توضيحي: Library Brain فوق مكتبة.", "330": "الفيلم <b>/ 27 ثانية<\/b>", "331": "لقاء واحد في المكتبة، في أقلّ من ثلاثين ثانية.", "332": "فيلم متحرّك قصير بتعليق صوتي بالإنجليزية: قارئان في المكتبة نفسها، موضوع واحد، عشرون دقيقة على الطاولة نفسها، ودنانير بيضاء للطرفين. شغّل الصوت لسماعه.", "333": "الفيلم <b>/ الزائرة<\/b>", "334": "زائرةٌ وجدت دليلاً، وطالبٌ وجد مستقبلاً.", "335": "إيما تزور الجزائر العاصمة. في lovLYBrain ترى طالباً يدرس تاريخ المدينة حاضراً في المكتبة الوطنية، فتحجز معه عشرين دقيقة ويلتقيان. بعد سنة، تساعده في الحصول على تربّص في بلدها. التعليق بالإنجليزية، مع موسيقى.", "340": "التعليق الصوتي في الأفلام: أصوات اصطناعية. الفيلم الأول: LibriTTS (ترخيص CC BY 4.0). الفيلمان الآخران: Kokoro (ترخيص Apache 2.0)، مع موسيقى أصلية.", "350": "دكتور في إدارة الأعمال ومهندس التكوين، يملك رضا شوقي عڤون أكثر من عشرين سنة من الخبرة الدولية. وهو أيضاً مؤلّف رواية «الذاكرة الكوانطية»: الدينار الأبيض لدى lovLYBrain يستعيد العملة البيضاء المستعملة في الرواية. أسّس lovLYBrain لتعود المكتبات أماكن تلتقي فيها العقول.", "351": "ملفّه على LinkedIn", "352": "الرواية على أمازون", "360": "الدينار الأبيض آتٍ من رواية: إنه يستعيد العملة البيضاء المستعملة في <a class=\"lnk\" href=\"https://www.amazon.com/dp/B0H8KD1CNM\" target=\"_blank\" rel=\"noopener\">«الذاكرة الكوانطية»<\/a> لرضا شوقي عڤون."}};
   var els=[].slice.call(document.querySelectorAll('[data-t]')),FR={};
   els.forEach(function(el){FR[el.getAttribute('data-t')]=el.innerHTML});
   var ME={fr:'vous',en:'you',ar:'أنت'},lb=[].slice.call(document.querySelectorAll('.lang button'));
@@ -700,6 +785,49 @@ html[lang=ar] .wd{padding-top:.3em;margin-top:-.3em;padding-bottom:.35em;margin-
         nx.globalAlpha=1;pts.forEach(function(p){nx.fillStyle=p.c;nx.beginPath();nx.arc(p.x,p.y,2.6,0,6.283);nx.fill()});requestAnimationFrame(nd)}
       if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){var was=run;run=e.isIntersecting;if(run&&!was)nd()})}).observe(nc);else{run=true;nd()}}
   }
+})();
+</script>
+<script>
+(function(){
+  // Tabs named after the slogan: Intro, Where, Beautiful minds, Meet up, the story.
+  // The address after # names a tab or a section inside one.
+  var PAGES=['intro','where','minds','meet','story'],ALIAS={what:'where',why:'minds',how:'meet',who:'story'},LANGS={fr:1,en:1,ar:1};
+  var parts=[].slice.call(document.querySelectorAll('[data-page]')),links=[].slice.call(document.querySelectorAll('#nav a[data-route]'));
+  var current=null;
+  function show(page,target){
+    if(page!==current){
+      parts.forEach(function(el){el.hidden=el.getAttribute('data-page')!==page});
+      links.forEach(function(a){if(a.getAttribute('data-route')===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+      document.body.setAttribute('data-route',page);current=page;
+      [].forEach.call(document.querySelectorAll('video'),function(v){if(v.closest('[hidden]'))v.pause()});
+      window.dispatchEvent(new Event('resize'));
+    }
+    var root=document.documentElement,sb=root.style.scrollBehavior;root.style.scrollBehavior='auto';
+    if(target)target.scrollIntoView();else window.scrollTo(0,0);
+    root.style.scrollBehavior=sb;
+  }
+  function route(){
+    var h=decodeURIComponent((location.hash||'').slice(1));if(ALIAS[h])h=ALIAS[h];
+    if(!h||LANGS[h])return show(current||'intro');
+    if(PAGES.indexOf(h)>=0)return show(h);
+    var el=document.getElementById(h);
+    if(el){var host=el.closest('[data-page]');if(host)return show(host.getAttribute('data-page'),el);if(!current)show('intro');el.scrollIntoView();return}
+    show(current||'intro');
+  }
+  window.addEventListener('hashchange',route);route();
+
+  // The logo, the name and the slogan fill the whole screen: on arrival, and each time the logo is clicked.
+  var timer=0;
+  function closeSplash(){var s=document.querySelector('.splash');if(!s||s.classList.contains('out'))return;clearTimeout(timer);s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600)}
+  function splash(){
+    if(document.querySelector('.splash'))return;
+    var s=document.createElement('div');s.className='splash';s.setAttribute('role','dialog');s.setAttribute('aria-label','lovLYBrain — Where beautiful minds meet up');
+    s.innerHTML='<div><span class="logo">lov<span class="l">L</span><span class="y">Y</span><span class="b">B</span>rain</span><p>Where beautiful minds <span>meet up.</span></p><div class="bar"><i style="background:var(--coral)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i></div></div>';
+    s.addEventListener('click',closeSplash);document.body.appendChild(s);timer=setTimeout(closeSplash,3000);
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSplash()});
+  [].forEach.call(document.querySelectorAll('.logo'),function(el){el.addEventListener('click',splash)});
+  splash();
 })();
 </script>
 </body>
